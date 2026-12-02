@@ -25,7 +25,7 @@ export default function SigmafyForDonaldsonPage() {
         <video
           className="w-full max-w-[1040px] rounded-[22px] border border-[var(--hair)] bg-black"
           src="/video/sigmafy-for-donaldson.mp4"
-          poster="/video/sigmafy-for-donaldson.jpg"
+          poster="/media/sigmafy-for-donaldson.jpg"
           controls
           playsInline
           preload="metadata"
