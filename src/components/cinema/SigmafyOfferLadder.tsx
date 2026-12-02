@@ -43,6 +43,7 @@ const PLATFORM: PlatStop[] = [
 const BELTS = [
   { name: "White", bg: "#f2f2ee", ink: "#141414" },
   { name: "Yellow", bg: "#f2c230", ink: "#2a2000" },
+  { name: "Orange", bg: "#ee8a2a", ink: "#2a1400" },
   { name: "Green", bg: "#3f9a4c", ink: "#ffffff" },
   { name: "Black", bg: "#111214", ink: "#ffffff" },
 ];
@@ -199,7 +200,7 @@ export default function SigmafyOfferLadder() {
             </div>
             <div>
               <p className={s.colHead}>Projects and results</p>
-              <Ticks tone="var(--sx-platform)" items={["Guided projects, step by step through DMAIC", "An AI project coach across tools and implementation", "Sponsor sign-off and savings tracking", "Statistics for everyone", "White and Yellow Belts certified online"]} />
+              <Ticks tone="var(--sx-platform)" items={["Guided projects, step by step through DMAIC", "An AI project coach across tools and implementation", "Sponsor sign-off and savings tracking", "Statistics for everyone", "White, Yellow and Orange Belts certified online"]} />
             </div>
           </div>
 
