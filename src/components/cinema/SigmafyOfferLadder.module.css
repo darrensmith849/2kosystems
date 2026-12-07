@@ -44,7 +44,15 @@
 .badge { position: absolute; top: -.8rem; left: 2.25rem; padding: .25rem .75rem; border-radius: 999px; background: var(--sx-platform); color: var(--black); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .platHead { display: flex; flex-wrap: wrap; gap: 1.2rem 1.5rem; align-items: flex-start; }
 .platIntro { display: flex; flex-direction: column; gap: .5rem; flex: 1 1 280px; }
-.platHead > .discount, .platHead > .platPrice { flex: none; }
+.platHead > .platSide, .platHead > .platPrice { flex: none; }
+.platSide { display: flex; flex-direction: column; }
+.freeBanner { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 16px; background: color-mix(in srgb, var(--sx-stats) 16%, var(--black-2)); border: 1.5px solid var(--sx-stats); }
+.freeBanner b { display: block; font-size: 1.05rem; color: var(--warm); }
+.freeBanner p { margin: .2rem 0 0; font-size: .86rem; line-height: 1.4; color: var(--warm-70); }
+.freeBanner > div { flex: 1; }
+.freeIcon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--sx-stats); color: var(--black); }
+.freeTag { flex: none; padding: .35rem .8rem; border-radius: 999px; background: var(--sx-stats); color: var(--black); font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.statsNote { margin: 0; padding: .6rem .8rem; border-radius: 10px; font-size: .82rem; font-weight: 600; color: var(--warm); background: color-mix(in srgb, var(--sx-stats) 12%, transparent); }
 .platIntro h2 { font-size: 2.1rem; white-space: nowrap; }
 .discount {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
@@ -71,15 +79,14 @@
 .scaleLabel b { color: var(--warm); font-weight: 600; }
 .scale input[type="range"] { width: 100%; accent-color: var(--tone); cursor: pointer; }
 .scale input[type="range"]:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; border-radius: 4px; }
-.marks { position: relative; height: 2.6rem; margin-inline: 9px; }
+.marks { position: relative; height: 1.7rem; margin-inline: 9px; }
 .marks li { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .74rem; color: var(--warm-45); white-space: nowrap; }
 .marks li[data-edge="start"] { transform: none; align-items: flex-start; }
 .marks li[data-edge="end"] { transform: translateX(-100%); align-items: flex-end; }
 .marks li i { width: 2px; height: 8px; border-radius: 1px; background: var(--warm-25); }
-.marks li small { font-size: .68rem; color: var(--warm-25); }
 .marks li[data-on] { color: var(--warm); font-weight: 700; }
 .marks li[data-on] i { background: var(--tone); }
-.marks li[data-on] small { color: var(--warm-70); }
+.axis { margin: 0; text-align: center; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--warm-25); }
 
 /* ---------- Rules and lists ---------- */
 .rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
@@ -118,7 +125,6 @@
   .columns { grid-template-columns: 1fr; }
   .guided { grid-template-columns: 1fr; }
   .guidedCta { align-items: flex-start; }
-  .marks small { display: none; }
 }
 @media (max-width: 560px) {
   .platIntro h2 { white-space: normal; }
