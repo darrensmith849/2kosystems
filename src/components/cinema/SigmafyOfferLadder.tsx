@@ -17,7 +17,6 @@ const rand = (n: number) => `R${Math.round(n).toLocaleString("en-US")}`;
 
 type StatsStop = { label: string; short: string; rate: number };
 const STATS: StatsStop[] = [
-  { label: "Already on the Platform", short: "Free", rate: 0 },
   { label: "1–4", short: "1–4", rate: 790 },
   { label: "5–19", short: "5", rate: 590 },
   { label: "20–49", short: "20", rate: 450 },
@@ -28,16 +27,19 @@ const STATS: StatsStop[] = [
 /** List price a person a year, the anchor for the Platform's discount (about a Green Belt). */
 const LIST = 20_000;
 
-type PlatStop = { label: string; short: string; people: number | null; perYear: number | null; mark: string };
+/** Platform prices are agreed per person per year and shown per person per month. */
+const perMonth = (perYear: number) => perYear / 12;
+
+type PlatStop = { label: string; short: string; people: number | null; perYear: number | null };
 const PLATFORM: PlatStop[] = [
-  { label: "Up to 20", short: "20", people: 20, perYear: 17_000, mark: "R17k" },
-  { label: "Up to 50", short: "50", people: 50, perYear: 16_000, mark: "R16k" },
-  { label: "Up to 100", short: "100", people: 100, perYear: 14_400, mark: "R14.4k" },
-  { label: "Up to 500", short: "500", people: 500, perYear: 11_000, mark: "R11k" },
-  { label: "Up to 1,000", short: "1,000", people: 1_000, perYear: 7_600, mark: "R7.6k" },
-  { label: "Up to 5,000", short: "5,000", people: 5_000, perYear: 1_800, mark: "R1.8k" },
-  { label: "Up to 10,000", short: "10,000", people: 10_000, perYear: 1_000, mark: "R1k" },
-  { label: "Over 10,000", short: "10,000+", people: null, perYear: null, mark: "Sales" },
+  { label: "Up to 20", short: "20", people: 20, perYear: 17_000 },
+  { label: "Up to 50", short: "50", people: 50, perYear: 16_000 },
+  { label: "Up to 100", short: "100", people: 100, perYear: 14_400 },
+  { label: "Up to 500", short: "500", people: 500, perYear: 11_000 },
+  { label: "Up to 1,000", short: "1,000", people: 1_000, perYear: 7_600 },
+  { label: "Up to 5,000", short: "5,000", people: 5_000, perYear: 1_800 },
+  { label: "Up to 10,000", short: "10,000", people: 10_000, perYear: 1_000 },
+  { label: "Over 10,000", short: "10,000+", people: null, perYear: null },
 ];
 
 const BELTS = [
@@ -65,14 +67,14 @@ function Ticks({ items, tone }: { items: ReactNode[]; tone: string }) {
 }
 
 /** A draggable scale with a marker under each stop. */
-function Scale<T extends { short: string }>({ id, label, stops, index, onChange, tone, priceOf }: {
+function Scale<T extends { short: string }>({ id, label, stops, index, onChange, tone, axis }: {
   id: string;
   label: ReactNode;
   stops: T[];
   index: number;
   onChange: (i: number) => void;
   tone: string;
-  priceOf: (stop: T) => string;
+  axis: string;
 }) {
   return (
     <div className={s.scale} style={{ ["--tone" as string]: tone } as CSSProperties}>
@@ -83,10 +85,10 @@ function Scale<T extends { short: string }>({ id, label, stops, index, onChange,
           <li key={stop.short} data-on={i === index || undefined} style={{ left: `${(i / (stops.length - 1)) * 100}%` }} data-edge={i === 0 ? "start" : i === stops.length - 1 ? "end" : undefined}>
             <i />
             <span>{stop.short}</span>
-            <small>{priceOf(stop)}</small>
           </li>
         ))}
       </ol>
+      <p className={s.axis} aria-hidden>{axis}</p>
     </div>
   );
 }
@@ -137,8 +139,8 @@ export default function SigmafyOfferLadder() {
           <h2>Sigmafy Statistics</h2>
           <p className={s.cardText}>The statistics tools on their own, for the people who analyse the data.</p>
           <div className={s.price}>
-            <span className="k-num">{st.rate === 0 ? "Free" : rand(st.rate)}</span>
-            <small>{st.rate === 0 ? "with the Sigmafy Platform" : "/ person / month"}</small>
+            <span className="k-num">{rand(st.rate)}</span>
+            <small>/ person / month</small>
           </div>
           <Scale
             id="sig-stats"
@@ -147,7 +149,7 @@ export default function SigmafyOfferLadder() {
             index={statsIdx}
             onChange={setStatsIdx}
             tone="var(--sx-stats)"
-            priceOf={(stop) => (stop.rate === 0 ? "" : rand(stop.rate))}
+            axis="Number of people"
           />
           <Ticks tone="var(--sx-stats)" items={["17 apps, 313 tools", "A video guide for every tool", "AI assistants that pick the right test", "Desktop app for private data"]} />
           <TrackedLink href="https://stats.sigmafy.co/pricing" eventOffer="sigmafy statistics" className={`k-btn k-btn--ghost ${s.cta}`}>Try Statistics</TrackedLink>
@@ -161,12 +163,15 @@ export default function SigmafyOfferLadder() {
               <p className={s.cardEyebrow}>The full platform</p>
               <h2>Sigmafy Platform</h2>
             </div>
+            <div className={s.platSide}>
             <div className={s.discount} style={{ ["--a" as string]: (0.12 + 0.78 * discount).toFixed(2) } as CSSProperties} data-deep={discount > 0.55 || undefined} aria-live="polite">
               <b className="k-num">{pl.perYear === null ? "Best rate" : `${Math.round(discount * 100)}% off`}</b>
-              <small>{pl.perYear === null ? "priced with you" : `off ${rand(LIST)} a person`}</small>
+              <small>{pl.perYear === null ? "priced with you" : `off ${rand(perMonth(LIST))} a person a month`}</small>
+            </div>
+            <p className={s.freeNote}><b>Statistics included</b> free for everyone on the Platform</p>
             </div>
             <div className={s.platPrice} aria-live="polite">
-              <div><span className="k-num">{pl.perYear === null ? "Speak to sales" : rand(pl.perYear)}</span>{pl.perYear !== null && <small>/ person / year</small>}</div>
+              <div><span className="k-num">{pl.perYear === null ? "Speak to sales" : rand(perMonth(pl.perYear))}</span>{pl.perYear !== null && <small>/ person / month</small>}</div>
               {monthly !== null && <b className="k-num">{rand(monthly)} a month in total</b>}
               <small>{pl.people === null ? "For over 10,000 people at a time" : `${pl.label.toLowerCase()} people at a time, every course`}</small>
             </div>
@@ -182,7 +187,7 @@ export default function SigmafyOfferLadder() {
               index={platIdx}
               onChange={setPlatIdx}
               tone="var(--sx-platform)"
-              priceOf={(stop) => stop.mark}
+              axis="Number of people at a time"
             />
           </div>
 
