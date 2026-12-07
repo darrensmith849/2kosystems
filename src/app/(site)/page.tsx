@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { completePageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import ClientStrip from "@/components/cinema/ClientStrip";
+import DoorChooser, { type Door } from "@/components/cinema/DoorChooser";
 import GroupMap, { SSSA_URL } from "@/components/cinema/GroupMap";
 import PageHero from "@/components/cinema/PageHero";
 import Photo from "@/components/cinema/Photo";
@@ -24,23 +25,21 @@ export const metadata: Metadata = completePageMetadata({
   alternates: { canonical: "/" },
 });
 
-type Moment = { when: string; title: string; line: string; confirm?: boolean; now?: boolean };
+type Moment = { big: string; when: string; title: string; line: string; confirm?: boolean; now?: boolean };
 
 const story: Moment[] = [
-  { when: "Year to confirm", confirm: true, title: "Six Sigma South Africa opens", line: "2KO starts teaching Lean and Six Sigma to South African companies." },
-  { when: "Total to confirm", confirm: true, title: "Thousands certified", line: "White to Black Belt, in classrooms, on site and online, across Africa." },
-  { when: "Year to confirm", confirm: true, title: "We build Sigmafy", line: "So projects keep going after class, and every saving is measured." },
-  { when: "2026", title: "Sigmafy splits in two", line: "The Platform for every belt and project. Statistics for the people who analyse the data." },
-  { when: "Today", now: true, title: "7,000+ people, 334 companies", line: "On Sigmafy since August 2022, learning, running projects and sitting exams." },
+  { big: "20··", when: "Year to confirm", confirm: true, title: "Six Sigma South Africa opens", line: "2KO starts teaching Lean and Six Sigma to South African companies." },
+  { big: "1,000s", when: "Total to confirm", confirm: true, title: "Thousands certified", line: "White to Black Belt, in classrooms, on site and online, across Africa." },
+  { big: "20··", when: "Year to confirm", confirm: true, title: "We build Sigmafy", line: "So projects keep going after class, and every saving is measured." },
+  { big: "2026", when: "This year", title: "Sigmafy splits in two", line: "The Platform for every belt and project. Statistics for the people who analyse the data." },
+  { big: "7,000+", when: "Today", now: true, title: "People on Sigmafy, from 334 companies", line: "On Sigmafy since August 2022, learning, running projects and sitting exams." },
 ];
 
-type Door = { tone: string; who: string; where: string; line: string; cta: string; href: string; offer: string };
-
 const doors: Door[] = [
-  { tone: "sssa", who: "One person who wants a belt", where: "Six Sigma South Africa", line: "Open courses from White to Black Belt, accredited, in class or online.", cta: "See courses", href: SSSA_URL, offer: "sssa door" },
-  { tone: "stats", who: "A team that analyses data", where: "Sigmafy Statistics", line: "The statistics apps, with a video guide for every tool and an AI that picks the test.", cta: "Try Statistics", href: "/pricing/sigmafy", offer: "statistics door" },
-  { tone: "platform", who: "A company running its own programme", where: "Sigmafy Platform", line: "Every course, every belt and every project in one place, priced by people at a time.", cta: "See Platform pricing", href: "/pricing/sigmafy", offer: "platform door" },
-  { tone: "programme", who: "A large company that wants experts in the room", where: "The 2KO programme", line: "Sigmafy and our trainers together, under one contract, until the savings are real.", cta: "Plan a programme", href: "#companies", offer: "programme door" },
+  { tone: "sssa", who: "One person who wants a belt", where: "Six Sigma South Africa", line: "Open courses from White to Black Belt, accredited, in class or online.", cta: "See courses", href: SSSA_URL, offer: "sssa door", photo: "/imagery/training/workshop-v1.webp" },
+  { tone: "stats", who: "A team that analyses data", where: "Sigmafy Statistics", line: "The statistics apps, with a video guide for every tool and an AI that picks the test.", cta: "Try Statistics", href: "/pricing/sigmafy", offer: "statistics door", photo: "/imagery/sigmafy/analysis-v1.webp" },
+  { tone: "platform", who: "A company running its own programme", where: "Sigmafy Platform", line: "Every course, every belt and every project in one place, priced by people at a time.", cta: "See Platform pricing", href: "/pricing/sigmafy", offer: "platform door", photo: "/imagery/home/service-coordination-v1.webp" },
+  { tone: "programme", who: "A large company that wants experts in the room", where: "The 2KO programme", line: "Sigmafy and our trainers together, under one contract, until the savings are real.", cta: "Plan a programme", href: "#companies", offer: "programme door", photo: "/imagery/home/professional-handoff-v1.webp" },
 ];
 
 const lessons = [
@@ -49,9 +48,9 @@ const lessons = [
 ];
 
 const contract = [
-  { tone: "programme", name: "2KO", role: "One contract", items: ["A programme lead", "The rollout plan, wave by wave", "Savings reported to your executives"] },
   { tone: "sssa", name: "Six Sigma South Africa", role: "The training", items: ["Trainers and Master Black Belts", "Your curriculum, built around your work", "Project coaching and sign-off", "Accredited certificates"] },
   { tone: "platform", name: "Sigmafy", role: "The technology", items: ["Every course, for everyone in the programme", "Guided projects with an AI coach", "Statistics for every project", "One view of every project and saving"] },
+  { tone: "programme", name: "The 2KO programme", role: "One contract with 2KO", items: ["A programme lead", "The rollout plan, wave by wave", "Savings reported to your executives", "We stay until the projects are finished"] },
 ];
 
 const sectors = [
@@ -92,6 +91,7 @@ export default function HomePage() {
               <Rise key={moment.title} step={(index % 3) as 0 | 1 | 2}>
                 <li className={s.moment} data-now={moment.now || undefined}>
                   <span className={s.node} aria-hidden />
+                  <p className={s.big} data-confirm={moment.confirm || undefined}>{moment.big}</p>
                   <p className={s.when} data-confirm={moment.confirm || undefined}>{moment.when}</p>
                   <h3>{moment.title}</h3>
                   <p className={s.momentLine}>{moment.line}</p>
@@ -120,18 +120,7 @@ export default function HomePage() {
         <div className="k-shell">
           <Rise><p className="k-mono k-mono--ember">02 — Find your way in</p></Rise>
           <Rise step={1}><h2 className="k-title mt-8 max-w-[22ch]">One group. Four ways in.</h2></Rise>
-          <div className={s.doors}>
-            {doors.map((door, index) => (
-              <Rise key={door.where} step={(index % 3) as 0 | 1 | 2}>
-                <TrackedLink href={door.href} eventOffer={door.offer} className={s.door} data-tone={door.tone}>
-                  <p className={s.doorWho}>{door.who}</p>
-                  <h3>{door.where}</h3>
-                  <p className={s.doorLine}>{door.line}</p>
-                  <span className={s.doorCta}>{door.cta} →</span>
-                </TrackedLink>
-              </Rise>
-            ))}
-          </div>
+          <DoorChooser doors={doors} />
         </div>
       </section>
 
@@ -173,9 +162,10 @@ export default function HomePage() {
           <Rise><p className="k-mono k-mono--ember">04 — For companies</p></Rise>
           <Rise step={1}><h2 className="k-title mt-8 max-w-[24ch]">One contract. The training, the technology and the people.</h2></Rise>
           <Rise step={2}><p className="k-lead k-measure mt-7">For a company-wide programme you deal with 2KO once. We bring in Six Sigma South Africa for the training and coaching and Sigmafy for the platform, and we stay inside the programme until the projects are finished and the savings are signed off.</p></Rise>
-          <div className={s.contract}>
+          <div className={s.equation}>
             {contract.map((part, index) => (
-              <Rise key={part.name} step={(index % 3) as 0 | 1 | 2}>
+              <Rise key={part.name} step={(index % 3) as 0 | 1 | 2} className={s.term}>
+                {index > 0 && <span className={s.operator} aria-hidden>{index === 2 ? "=" : "+"}</span>}
                 <article className={s.part} data-tone={part.tone}>
                   <p className={s.partRole}>{part.role}</p>
                   <h3>{part.name}</h3>
