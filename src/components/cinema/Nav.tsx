@@ -7,26 +7,28 @@ import { useEffect, useRef, useState } from "react";
 type Child = { href: string; name: string; line: string; external?: boolean };
 type NavLink = { href: string; label: string; children?: Child[] };
 
+/** The group (brief of 7 December 2026): what 2KO owns, and its own door for companies. */
 const serviceLinks: Child[] = [
   {
-    href: "/training",
-    name: "Lean & Six Sigma programmes",
-    line: "White to Black Belt, accredited, delivered in waves across your organisation.",
+    href: "https://www.sixsigmasouthafrica.co.za/",
+    name: "Six Sigma South Africa",
+    line: "Our training provider: open and in-house courses, White to Black Belt.",
+    external: true,
   },
   {
     href: "/sigmafy",
     name: "Sigmafy",
-    line: "The platform every belt learns, works and is measured on.",
+    line: "Our technology: the Platform for every belt and project, and Statistics.",
   },
   {
-    href: "/managed-improvement",
-    name: "Improvement partnerships",
-    line: "Coaching, sign-off and savings tracking under one relationship.",
+    href: "/#companies",
+    name: "The 2KO programme",
+    line: "For companies: training and Sigmafy together, under one contract.",
   },
 ];
 
 const links: NavLink[] = [
-  { href: "/services", label: "What we do", children: serviceLinks },
+  { href: "/services", label: "The group", children: serviceLinks },
   { href: "/method", label: "Method" },
   { href: "/results", label: "Results" },
   { href: "/sectors", label: "Sectors" },
@@ -70,7 +72,7 @@ export default function Nav() {
     };
   }, [open, mobileOpen]);
 
-  const servicesActive = ["/training", "/sigmafy", "/managed-improvement"].some((href) =>
+  const servicesActive = ["/training", "/sigmafy"].some((href) =>
     path.startsWith(href),
   );
 
@@ -156,14 +158,14 @@ export default function Nav() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/contact"
+            href="/contact?interest=training"
             className="k-btn k-btn--solid k-nav-cta h-8 px-4 text-[13px]"
             onClick={() => {
               setOpen(null);
               setMobileOpen(false);
             }}
           >
-            Plan a deployment
+            Plan a programme
           </Link>
           <button
             type="button"
@@ -186,7 +188,7 @@ export default function Nav() {
         aria-label="Mobile navigation"
       >
         <div className="k-shell py-5">
-          <p className="k-mono k-mono--ember">What we do</p>
+          <p className="k-mono k-mono--ember">The group</p>
           <div className="mt-3 grid gap-1 sm:grid-cols-2">
             {serviceLinks.map((child) => (
               <Link
@@ -217,7 +219,7 @@ export default function Nav() {
             ))}
           </div>
           <Link href="/contact" className="k-btn k-btn--solid mt-4 w-full sm:hidden" onClick={() => setMobileOpen(false)}>
-            Plan a deployment
+            Plan a programme
           </Link>
         </div>
       </nav>

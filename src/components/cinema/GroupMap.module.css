@@ -1,0 +1,120 @@
+/* The group map in the home hero: 2KO above, its three doors below. */
+
+.map {
+  --sssa: var(--ember);
+  --stats: var(--info);
+  --platform: var(--signal);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border-radius: 22px;
+  border: 1px solid var(--hair-2);
+  background: var(--black-2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+
+.parent {
+  position: relative;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .85rem 1.3rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--ember) 55%, transparent);
+  background: color-mix(in srgb, var(--ember) 10%, var(--panel));
+}
+.parent b { display: block; font-family: var(--font-ko-mark); font-size: 1.5rem; line-height: 1; }
+.parent small { display: block; margin-top: .25rem; font-size: .76rem; color: var(--warm-70); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+.owns {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 12px);
+  transform: translateX(-50%);
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--warm-45);
+  background: var(--black-2);
+  z-index: 1;
+}
+
+/* Connector: a trunk down from 2KO, a rail across, a drop to each child. */
+.branches {
+  position: relative;
+  height: 44px;
+  margin-inline: calc(100% / 6);
+}
+.branches::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 22px;
+  border-left: 1px solid var(--hair-2);
+}
+.branches::after {
+  content: "";
+  position: absolute;
+  inset: 22px 0 0 0;
+  border: 1px solid var(--hair-2);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.children { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+
+.child {
+  --tone: var(--sssa);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--hair-2);
+  border-top: 3px solid var(--tone);
+  background: var(--panel);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.child[data-tone="sigmafy"] { --tone: linear-gradient(90deg, var(--stats), var(--platform)); border-top: 0; padding-top: calc(1rem + 3px); }
+.child[data-tone="sigmafy"]::before { content: ""; position: absolute; inset: -1px -1px auto -1px; height: 3px; border-radius: 14px 14px 0 0; background: linear-gradient(90deg, var(--stats), var(--platform)); }
+.child[data-tone="programme"] { --tone: var(--warm); }
+a.child:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--warm) 25%, transparent); background: var(--panel-2); }
+.child small { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--warm-45); font-weight: 700; }
+.child > b { font-size: 1rem; line-height: 1.2; }
+.child > span { font-size: .8rem; line-height: 1.4; color: var(--warm-70); }
+.child > i { position: absolute; top: .9rem; right: .9rem; font-style: normal; color: var(--warm-45); }
+
+.apps { display: flex; flex-direction: column; gap: .4rem; margin-top: .2rem; }
+.apps a {
+  --app: var(--stats);
+  display: block;
+  padding: .5rem .6rem;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--app) 40%, transparent);
+  background: color-mix(in srgb, var(--app) 9%, transparent);
+  transition: background var(--dur) var(--ease);
+}
+.apps a[data-app="platform"] { --app: var(--platform); }
+.apps a:hover { background: color-mix(in srgb, var(--app) 18%, transparent); }
+.apps b { display: block; font-size: .84rem; color: var(--app); }
+.apps span { display: block; font-size: .72rem; color: var(--warm-70); }
+
+@media (max-width: 640px) {
+  .map { padding: 1.1rem; }
+  .children { grid-template-columns: 1fr; }
+  .branches { margin-inline: 50%; height: 30px; }
+  .branches::after { display: none; }
+  .branches::before { height: 30px; }
+  .owns { top: calc(100% + 6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .child, .apps a { transition: none; }
+}
