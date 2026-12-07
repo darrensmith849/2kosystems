@@ -6,7 +6,10 @@ Phases 1–4 are complete as strategic, commercial, evidence, content-architectu
 
 ## Documents
 
-- **Current master blueprint:** [`2ko-umbrella-blueprint.md`](./2ko-umbrella-blueprint.md)  
+- **Current group site brief (7 December 2026):** [`2ko-group-site-brief.md`](./2ko-group-site-brief.md)  
+  2KO as the holding company that founded and owns Six Sigma South Africa (training) and Sigmafy (technology). Replaces the umbrella blueprint's brand architecture, positioning and navigation where they disagree.
+
+- **Previous master blueprint (13 September 2026):** [`2ko-umbrella-blueprint.md`](./2ko-umbrella-blueprint.md)  
   Master-brand recommendation, navigation, route architecture, division roles, retainer package matrix, domain strategy and implementation sequence. This supersedes earlier Systems-only brand and navigation decisions where they conflict.
 
 - **Current commercial model:** [`integrated-partnership-commercial-model.md`](./integrated-partnership-commercial-model.md)  
