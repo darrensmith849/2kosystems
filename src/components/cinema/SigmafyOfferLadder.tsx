@@ -98,6 +98,14 @@ const BILLING: Billing[] = [
   { id: "yearly", label: "Yearly", months: 12, off: 0.1, every: "once a year" },
 ];
 
+type Term = { id: string; label: string; off: number };
+
+/** How long a company signs up for. Three years locks the price and takes a little more off. */
+const TERMS: Term[] = [
+  { id: "1y", label: "1-year", off: 0 },
+  { id: "3y", label: "3-year", off: 0.1 },
+];
+
 /** What each plan includes, side by side. */
 function Compare() {
   const rows: [string, boolean, boolean, boolean][] = [
@@ -133,10 +141,13 @@ export default function SigmafyOfferLadder() {
   const [statsIdx, setStatsIdx] = useState(STATS.length - 1);
   const [platIdx, setPlatIdx] = useState(PLATFORM.length - 2);
   const [billIdx, setBillIdx] = useState(0);
+  const [termIdx, setTermIdx] = useState(0);
   const st = STATS[statsIdx];
   const pl = PLATFORM[platIdx];
   const bill = BILLING[billIdx];
-  const pay = (perMonthRate: number) => perMonthRate * (1 - bill.off);
+  const term = TERMS[termIdx];
+  const pay = (perMonthRate: number) => perMonthRate * (1 - bill.off) * (1 - term.off);
+  const saving = 1 - (1 - bill.off) * (1 - term.off);
   const discount = pl.perYear === null ? 0.97 : 1 - pl.perYear / LIST;
   const platRate = pl.perYear === null ? null : pay(perMonth(pl.perYear));
   const platBill = platRate !== null && pl.people !== null ? platRate * pl.people * bill.months : null;
@@ -151,17 +162,27 @@ export default function SigmafyOfferLadder() {
         <span className={s.draft}>For review · prices are a first proposal</span>
       </section>
 
-      {/* ---------- How often you pay ---------- */}
-      <section className={`k-shell ${s.billing}`} aria-label="How often you pay">
-        <p>Pay the way your finance team does</p>
-        <div className={s.billSwitch} role="radiogroup" aria-label="How often you pay">
-          {BILLING.map((b, i) => (
-            <button key={b.id} type="button" role="radio" aria-checked={i === billIdx} data-on={i === billIdx || undefined} onClick={() => setBillIdx(i)}>
-              {b.label}
-              {b.off > 0 && <em>Save {Math.round(b.off * 100)}%</em>}
-            </button>
-          ))}
-        </div>
+      {/* ---------- How often you pay, and for how long ---------- */}
+      <section className={`k-shell ${s.billing}`} aria-label="How you pay">
+        <p>
+          Pay{" "}
+          <label className={s.pick}>
+            <span className="sr-only">How often you pay</span>
+            <select value={billIdx} onChange={(e) => setBillIdx(Number(e.target.value))}>
+              {BILLING.map((b, i) => <option key={b.id} value={i}>{b.label.toLowerCase()}{b.off > 0 ? ` (save ${Math.round(b.off * 100)}%)` : ""}</option>)}
+            </select>
+          </label>{" "}
+          on a{" "}
+          <label className={s.pick}>
+            <span className="sr-only">How long you sign up for</span>
+            <select value={termIdx} onChange={(e) => setTermIdx(Number(e.target.value))}>
+              {TERMS.map((tm, i) => <option key={tm.id} value={i}>{tm.label}{tm.off > 0 ? ` (save ${Math.round(tm.off * 100)}% more)` : ""}</option>)}
+            </select>
+          </label>{" "}
+          term
+          {saving > 0 && <em className={s.saveTag}>You save {Math.round(saving * 100)}%</em>}
+          {term.off > 0 && <em className={s.lockTag}>Price locked for 3 years</em>}
+        </p>
       </section>
 
       {/* ---------- Two cards ---------- */}
@@ -233,7 +254,7 @@ export default function SigmafyOfferLadder() {
           </div>
 
           <div className={s.platFoot}>
-            <span>12-month term, paid monthly, quarterly, twice a year or yearly. Your programme is built once, in 2–4 weeks: R150,000–R350,000.</span>
+            <span>1- or 3-year term, paid monthly, quarterly, twice a year or yearly. Your programme is built once, in 2–4 weeks: R150,000–R350,000.</span>
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy platform" className="k-btn k-btn--solid">Plan your platform</TrackedLink>
           </div>
         </article>
@@ -261,7 +282,7 @@ export default function SigmafyOfferLadder() {
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy guided deployment" className={`k-btn ${s.emberBtn}`}>Speak to sales</TrackedLink>
           </div>
         </div>
-        <p className={s.note}>Prices ex VAT, on a 12-month term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less. We invoice against your purchase order. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call.</p>
+        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call.</p>
       </section>
     </div>
   );

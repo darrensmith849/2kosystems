@@ -18,15 +18,13 @@
 .draft { padding: .3rem .8rem; border: 1px solid color-mix(in srgb, var(--ember) 45%, transparent); border-radius: 999px; color: var(--ember); font-size: .75rem; font-weight: 600; }
 
 /* ---------- How often you pay ---------- */
-.billing { display: flex; flex-direction: column; align-items: center; gap: .7rem; margin-bottom: -1rem; }
-.billing > p { font-size: .82rem; color: var(--warm-45); }
-.billSwitch { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--black-2); border: 1px solid var(--hair-2); }
-.billSwitch button { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1.1rem; border-radius: 999px; font-size: .9rem; font-weight: 600; color: var(--warm-70); background: transparent; cursor: pointer; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
-.billSwitch button:hover { color: var(--warm); }
-.billSwitch button[data-on] { background: var(--warm); color: var(--black); }
-.billSwitch button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
-.billSwitch em { font-style: normal; padding: .1rem .45rem; border-radius: 999px; font-size: .68rem; font-weight: 800; color: var(--sx-platform); background: color-mix(in srgb, var(--sx-platform) 16%, transparent); }
-.billSwitch button[data-on] em { color: #1d6b2a; background: color-mix(in srgb, var(--sx-platform) 25%, transparent); }
+.billing { display: flex; justify-content: center; margin-bottom: -1.4rem; }
+.billing > p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem; font-size: .92rem; color: var(--warm-70); }
+.pick select { appearance: none; padding: .3rem 1.7rem .3rem .7rem; border-radius: 8px; font: inherit; font-weight: 600; color: var(--warm); cursor: pointer; border: 1px solid var(--hair-2); background: var(--black-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23999' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right .6rem center; }
+.pick select:hover { border-color: var(--warm-45); }
+.pick select:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.saveTag, .lockTag { font-style: normal; margin-left: .3rem; padding: .15rem .55rem; border-radius: 999px; font-size: .74rem; font-weight: 700; color: var(--sx-platform); background: color-mix(in srgb, var(--sx-platform) 15%, transparent); }
+.lockTag { margin-left: 0; color: var(--warm); background: var(--black-2); border: 1px solid var(--hair-2); }
 .billedLine { margin-top: -.5rem; font-size: .85rem; color: var(--warm-70); }
 
 /* ---------- Cards ---------- */
