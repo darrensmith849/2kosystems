@@ -45,9 +45,14 @@
 .platHead { display: flex; flex-wrap: wrap; gap: 1.2rem 1.5rem; align-items: flex-start; }
 .platIntro { display: flex; flex-direction: column; gap: .5rem; flex: 1 1 280px; }
 .platHead > .platSide, .platHead > .platPrice { flex: none; }
-.platSide { display: flex; flex-direction: column; gap: .5rem; max-width: 13rem; }
-.freeNote { margin: 0; padding: .5rem .7rem; border-radius: 10px; font-size: .74rem; line-height: 1.35; color: var(--warm-70); background: color-mix(in srgb, var(--sx-stats) 10%, var(--black-2)); border: 1px solid color-mix(in srgb, var(--sx-stats) 30%, transparent); }
-.freeNote b { display: block; color: var(--warm); font-weight: 700; }
+.platSide { display: flex; flex-direction: column; }
+.freeBanner { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 16px; background: color-mix(in srgb, var(--sx-stats) 16%, var(--black-2)); border: 1.5px solid var(--sx-stats); }
+.freeBanner b { display: block; font-size: 1.05rem; color: var(--warm); }
+.freeBanner p { margin: .2rem 0 0; font-size: .86rem; line-height: 1.4; color: var(--warm-70); }
+.freeBanner > div { flex: 1; }
+.freeIcon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--sx-stats); color: var(--black); }
+.freeTag { flex: none; padding: .35rem .8rem; border-radius: 999px; background: var(--sx-stats); color: var(--black); font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.statsNote { margin: 0; padding: .6rem .8rem; border-radius: 10px; font-size: .82rem; font-weight: 600; color: var(--warm); background: color-mix(in srgb, var(--sx-stats) 12%, transparent); }
 .platIntro h2 { font-size: 2.1rem; white-space: nowrap; }
 .discount {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;

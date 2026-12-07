@@ -152,6 +152,7 @@ export default function SigmafyOfferLadder() {
             axis="Number of people"
           />
           <Ticks tone="var(--sx-stats)" items={["17 apps, 313 tools", "A video guide for every tool", "AI assistants that pick the right test", "Desktop app for private data"]} />
+          <p className={s.statsNote}>Taking the Platform? Statistics is already included, free.</p>
           <TrackedLink href="https://stats.sigmafy.co/pricing" eventOffer="sigmafy statistics" className={`k-btn k-btn--ghost ${s.cta}`}>Try Statistics</TrackedLink>
         </article>
 
@@ -168,13 +169,21 @@ export default function SigmafyOfferLadder() {
               <b className="k-num">{pl.perYear === null ? "Best rate" : `${Math.round(discount * 100)}% off`}</b>
               <small>{pl.perYear === null ? "priced with you" : `off ${rand(perMonth(LIST))} a person a month`}</small>
             </div>
-            <p className={s.freeNote}><b>Statistics included</b> free for everyone on the Platform</p>
             </div>
             <div className={s.platPrice} aria-live="polite">
               <div><span className="k-num">{pl.perYear === null ? "Speak to sales" : rand(perMonth(pl.perYear))}</span>{pl.perYear !== null && <small>/ person / month</small>}</div>
               {monthly !== null && <b className="k-num">{rand(monthly)} a month in total</b>}
               <small>{pl.people === null ? "For over 10,000 people at a time" : `${pl.label.toLowerCase()} people at a time, every course`}</small>
             </div>
+          </div>
+
+          <div className={s.freeBanner}>
+            <span className={s.freeIcon}><Glyph d="M3 12h3l3-8 4 16 3-8h5" size={22} /></span>
+            <div>
+              <b>Sigmafy Statistics is free with the Platform</b>
+              <p>Everyone on the Platform gets all 17 statistics apps at no extra cost. You don&rsquo;t pay for Statistics on top.</p>
+            </div>
+            <span className={s.freeTag}>Free</span>
           </div>
 
           <p className={s.cardText}>Every course from White to Black Belt, Statistics and projects, built around how your company works. Priced by how many people use it at a time.</p>
