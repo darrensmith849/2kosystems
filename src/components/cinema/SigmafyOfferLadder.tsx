@@ -11,6 +11,8 @@ import s from "./SigmafyOfferLadder.module.css";
  * sales. The Platform is self-paced with every course for everyone in the
  * band, priced by named people at a time, and kept separate from the
  * trainer-led deployment tiers. Prices move into lib/pricing.ts once signed off.
+ * Corporates choose how often they pay: monthly, quarterly, twice a year or
+ * yearly, with a little off for paying further ahead.
  */
 
 const rand = (n: number) => `R${Math.round(n).toLocaleString("en-US")}`;
@@ -40,14 +42,6 @@ const PLATFORM: PlatStop[] = [
   { label: "Up to 5,000", short: "5,000", people: 5_000, perYear: 1_800 },
   { label: "Up to 10,000", short: "10,000", people: 10_000, perYear: 1_000 },
   { label: "Over 10,000", short: "10,000+", people: null, perYear: null },
-];
-
-const BELTS = [
-  { name: "White", bg: "#f2f2ee", ink: "#141414" },
-  { name: "Yellow", bg: "#f2c230", ink: "#2a2000" },
-  { name: "Orange", bg: "#ee8a2a", ink: "#2a1400" },
-  { name: "Green", bg: "#3f9a4c", ink: "#ffffff" },
-  { name: "Black", bg: "#111214", ink: "#ffffff" },
 ];
 
 function Glyph({ d, size = 20 }: { d: string; size?: number }) {
@@ -93,13 +87,59 @@ function Scale<T extends { short: string }>({ id, label, stops, index, onChange,
   );
 }
 
+
+type Billing = { id: string; label: string; months: number; off: number; every: string };
+
+/** How often a company pays on its 12-month term, and what paying ahead saves. */
+const BILLING: Billing[] = [
+  { id: "monthly", label: "Monthly", months: 1, off: 0, every: "each month" },
+  { id: "quarterly", label: "Quarterly", months: 3, off: 0.03, every: "each quarter" },
+  { id: "half", label: "Twice a year", months: 6, off: 0.05, every: "every six months" },
+  { id: "yearly", label: "Yearly", months: 12, off: 0.1, every: "once a year" },
+];
+
+/** What each plan includes, side by side. */
+function Compare() {
+  const rows: [string, boolean, boolean, boolean][] = [
+    ["17 statistics apps, 313 tools, video guides", true, true, true],
+    ["AI assistants that pick the right test", true, true, true],
+    ["Every course, White to Black Belt, self-paced", false, true, true],
+    ["Your curriculum, built on your examples and logo", false, true, true],
+    ["Practice and certification exams", false, true, true],
+    ["Guided projects through DMAIC with an AI coach", false, true, true],
+    ["Sponsor sign-off and savings tracking", false, true, true],
+    ["Master Black Belts training and coaching in person", false, false, true],
+    ["Green and Black Belts certified, a programme lead", false, false, true],
+  ];
+  return (
+    <section className="k-shell" aria-label="What is in each plan">
+      <div className={s.compare}>
+        <table>
+          <thead>
+            <tr><th>What&rsquo;s in each</th><th data-tone="stats">Statistics</th><th data-tone="platform">Platform</th><th data-tone="coach">Guided Deployment</th></tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, ...has]) => (
+              <tr key={label}><td>{label}</td>{has.map((on, i) => <td key={i} data-tone={["stats", "platform", "coach"][i]}>{on ? <span aria-label="Included">✓</span> : <span className={s.dash} aria-label="Not included">–</span>}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export default function SigmafyOfferLadder() {
   const [statsIdx, setStatsIdx] = useState(STATS.length - 1);
   const [platIdx, setPlatIdx] = useState(PLATFORM.length - 2);
+  const [billIdx, setBillIdx] = useState(0);
   const st = STATS[statsIdx];
   const pl = PLATFORM[platIdx];
+  const bill = BILLING[billIdx];
+  const pay = (perMonthRate: number) => perMonthRate * (1 - bill.off);
   const discount = pl.perYear === null ? 0.97 : 1 - pl.perYear / LIST;
-  const monthly = pl.perYear !== null && pl.people !== null ? (pl.perYear * pl.people) / 12 : null;
+  const platRate = pl.perYear === null ? null : pay(perMonth(pl.perYear));
+  const platBill = platRate !== null && pl.people !== null ? platRate * pl.people * bill.months : null;
 
   return (
     <div className={s.page}>
@@ -111,23 +151,16 @@ export default function SigmafyOfferLadder() {
         <span className={s.draft}>For review · prices are a first proposal</span>
       </section>
 
-      {/* ---------- Three pillars ---------- */}
-      <section className={`k-shell ${s.pillars}`} aria-label="What we build for you">
-        <div className={s.pillar} data-tone="stats">
-          <span className={s.pillarIcon}><Glyph d="M3 12h3l3-8 4 16 3-8h5" /></span>
-          <b>Your tools</b>
-          <p>The statistics apps your people actually use, each with a video guide and an AI assistant that picks the right test.</p>
-        </div>
-        <div className={s.pillar} data-tone="platform">
-          <span className={s.pillarIcon}><Glyph d="M2 9l10-5 10 5-10 5z M6 11v5c2 2 10 2 12 0v-5" /></span>
-          <b>Your training</b>
-          <p>A full curriculum from White to Black Belt, built on your examples, your language and your logo.</p>
-          <span className={s.beltRow}>{BELTS.map((b) => <span key={b.name} className={s.belt} style={{ background: b.bg, color: b.ink }}>{b.name}</span>)}</span>
-        </div>
-        <div className={s.pillar} data-tone="coach">
-          <span className={s.pillarIcon}><Glyph d="M9 3h6v3H9z M8 4.5H6v16.5h12V4.5h-2 M9 12l2 2 4-4" /></span>
-          <b>Your projects</b>
-          <p>Real improvement projects, guided step by step, signed off by your sponsors and tracked to the rand they save.</p>
+      {/* ---------- How often you pay ---------- */}
+      <section className={`k-shell ${s.billing}`} aria-label="How often you pay">
+        <p>Pay the way your finance team does</p>
+        <div className={s.billSwitch} role="radiogroup" aria-label="How often you pay">
+          {BILLING.map((b, i) => (
+            <button key={b.id} type="button" role="radio" aria-checked={i === billIdx} data-on={i === billIdx || undefined} onClick={() => setBillIdx(i)}>
+              {b.label}
+              {b.off > 0 && <em>Save {Math.round(b.off * 100)}%</em>}
+            </button>
+          ))}
         </div>
       </section>
 
@@ -138,10 +171,11 @@ export default function SigmafyOfferLadder() {
           <p className={s.cardEyebrow}>Statistics only</p>
           <h2>Sigmafy Statistics</h2>
           <p className={s.cardText}>The statistics tools on their own, for the people who analyse the data.</p>
-          <div className={s.price}>
-            <span className="k-num">{rand(st.rate)}</span>
+          <div className={s.price} aria-live="polite">
+            <span className="k-num">{rand(pay(st.rate))}</span>
             <small>/ person / month</small>
           </div>
+          {bill.months > 1 && <p className={s.billedLine}>{rand(pay(st.rate) * bill.months)} a person, billed {bill.every}</p>}
           <Scale
             id="sig-stats"
             label={<>How many people? <b>{st.label}</b></>}
@@ -164,15 +198,13 @@ export default function SigmafyOfferLadder() {
               <p className={s.cardEyebrow}>The full platform</p>
               <h2>Sigmafy Platform</h2>
             </div>
-            <div className={s.platSide}>
             <div className={s.discount} style={{ ["--a" as string]: (0.12 + 0.78 * discount).toFixed(2) } as CSSProperties} data-deep={discount > 0.55 || undefined} aria-live="polite">
               <b className="k-num">{pl.perYear === null ? "Best rate" : `${Math.round(discount * 100)}% off`}</b>
               <small>{pl.perYear === null ? "priced with you" : `off ${rand(perMonth(LIST))} a person a month`}</small>
             </div>
-            </div>
             <div className={s.platPrice} aria-live="polite">
-              <div><span className="k-num">{pl.perYear === null ? "Speak to sales" : rand(perMonth(pl.perYear))}</span>{pl.perYear !== null && <small>/ person / month</small>}</div>
-              {monthly !== null && <b className="k-num">{rand(monthly)} a month in total</b>}
+              <div><span className="k-num">{platRate === null ? "Speak to sales" : rand(platRate)}</span>{platRate !== null && <small>/ person / month</small>}</div>
+              {platBill !== null && <b className="k-num">{rand(platBill)} billed {bill.every}</b>}
               <small>{pl.people === null ? "For over 10,000 people at a time" : `${pl.label.toLowerCase()} people at a time, every course`}</small>
             </div>
           </div>
@@ -200,30 +232,14 @@ export default function SigmafyOfferLadder() {
             />
           </div>
 
-          <ul className={s.rules}>
-            <li><b>Every course</b><span>White to Black Belt, as often as people need</span></li>
-            <li><b>{pl.people === null ? "Over 10,000 at a time" : `${pl.label} at a time`}</b><span>Named people on the platform at the same time</span></li>
-            <li><b>Swap people monthly</b><span>As people finish, bring the next group in</span></li>
-            <li><b>12-month term</b><span>Billed monthly, so projects have time to deliver</span></li>
-          </ul>
-
-          <div className={s.columns}>
-            <div>
-              <p className={s.colHead}>Training</p>
-              <Ticks tone="var(--sx-platform)" items={["Self-paced, prerecorded, White to Black Belt", "Your curriculum and materials, built for you", "Hundreds of videos, updated all the time", "Practice exams and certification exams", "Templates, checklists and worked examples"]} />
-            </div>
-            <div>
-              <p className={s.colHead}>Projects and results</p>
-              <Ticks tone="var(--sx-platform)" items={["Guided projects, step by step through DMAIC", "An AI project coach across tools and implementation", "Sponsor sign-off and savings tracking", "Statistics for everyone", "White, Yellow and Orange Belts certified online"]} />
-            </div>
-          </div>
-
           <div className={s.platFoot}>
-            <span>12-month term, billed monthly. Your programme is built once, in 2–4 weeks: R150,000–R350,000.</span>
+            <span>12-month term, paid monthly, quarterly, twice a year or yearly. Your programme is built once, in 2–4 weeks: R150,000–R350,000.</span>
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy platform" className="k-btn k-btn--solid">Plan your platform</TrackedLink>
           </div>
         </article>
       </section>
+
+      <Compare />
 
       {/* ---------- Guided Deployment ---------- */}
       <section className="k-shell">
@@ -245,7 +261,7 @@ export default function SigmafyOfferLadder() {
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy guided deployment" className={`k-btn ${s.emberBtn}`}>Speak to sales</TrackedLink>
           </div>
         </div>
-        <p className={s.note}>Prices ex VAT, billed monthly on an annual term. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call.</p>
+        <p className={s.note}>Prices ex VAT, on a 12-month term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less. We invoice against your purchase order. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call.</p>
       </section>
     </div>
   );
