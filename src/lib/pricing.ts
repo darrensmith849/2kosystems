@@ -64,17 +64,6 @@ export const RATES = {
   hourlyRate: "R1,250",
 } as const;
 
-/**
- * Standalone Sigmafy Statistics subscriptions are listed in US dollars on the
- * specialist product. Keep them separate from RATES, which is deliberately the
- * South African rand price book for 2KO services and partnerships.
- */
-export const SIGMAFY_RATES = {
-  free: "$0",
-  practitioner: "$49",
-  team: "$199",
-} as const;
-
 export const TERMS = {
   /** Window in which an audit fee is credited against a commissioned pilot. */
   auditCreditDays: 60,

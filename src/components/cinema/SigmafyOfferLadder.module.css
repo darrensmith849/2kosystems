@@ -15,7 +15,7 @@
 .mast { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; text-align: center; }
 .mast h1 { max-width: 19ch; font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
 .lede { max-width: 62ch; font-size: var(--t-lead); line-height: 1.6; color: var(--warm-70); text-wrap: pretty; }
-.draft { padding: .3rem .8rem; border: 1px solid color-mix(in srgb, var(--ember) 45%, transparent); border-radius: 999px; color: var(--ember); font-size: .75rem; font-weight: 600; }
+.page[data-embedded] { padding-top: 0; }
 
 /* ---------- How often you pay ---------- */
 .billing { display: flex; justify-content: center; margin-bottom: -1.4rem; }
@@ -106,6 +106,18 @@
 .compare td span { color: var(--tone); font-weight: 800; font-size: 1.05rem; }
 .compare td .dash { color: var(--warm-25); font-weight: 400; }
 
+/* ---------- Just you ---------- */
+.solo { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: 2.5rem; align-items: start; padding: clamp(24px, 3.5vw, 40px); border-radius: 24px; border: 1px solid var(--hair-2); background: var(--black-2); }
+.soloHead { display: flex; flex-direction: column; gap: .7rem; }
+.soloHead h2 { font-size: var(--t-title); line-height: 1.1; letter-spacing: -0.022em; font-weight: 600; text-wrap: balance; }
+.soloGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.soloCard { --tone: var(--sx-platform); display: flex; flex-direction: column; gap: .9rem; padding: 1.6rem; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent); background: color-mix(in srgb, var(--tone) 5%, var(--panel)); }
+.soloCard[data-tone="stats"] { --tone: var(--sx-stats); }
+.soloCard h3 { font-size: 1.45rem; letter-spacing: -0.02em; font-weight: 600; }
+.soloCard .k-btn { align-self: flex-start; margin-top: auto; }
+.soloTerm { margin-top: -.4rem; font-size: .86rem; font-weight: 600; color: var(--warm); }
+.soloSmall { font-size: .82rem; color: var(--warm-45); }
+
 /* ---------- Guided Deployment ---------- */
 .guided { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: center; padding: clamp(24px, 3.5vw, 40px); border-radius: 24px; border: 1px solid color-mix(in srgb, var(--ember) 45%, transparent); background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--ember) 12%, transparent), transparent 60%), var(--black-2); }
 .guidedText { display: flex; flex-direction: column; gap: .75rem; }
@@ -124,6 +136,12 @@
 @media (max-width: 1100px) {
   .cards { grid-template-columns: 1fr; }
   .platPrice { align-items: flex-start; text-align: left; }
+}
+@media (max-width: 1000px) {
+  .solo { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .soloGrid { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
     .guided { grid-template-columns: 1fr; }
