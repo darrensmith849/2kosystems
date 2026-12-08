@@ -84,6 +84,7 @@
 .marks li i { width: 2px; height: 8px; border-radius: 1px; background: var(--warm-25); }
 .marks li[data-on] { color: var(--warm); font-weight: 700; }
 .marks li[data-on] i { background: var(--tone); }
+.smooth { margin: -.4rem 0 0; font-size: .8rem; color: var(--warm-45); }
 .axis { margin: 0; text-align: center; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--warm-25); }
 
 /* ---------- Rules and lists ---------- */
