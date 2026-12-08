@@ -29,8 +29,9 @@ const STATS: StatsStop[] = [
   { label: "100 or more", short: "100+", rate: 250 },
 ];
 
-/** List price a person a year, the anchor for the Platform's discount (about a Green Belt). */
-const LIST = 20_000;
+/** One person paying alone, a month: the anchor for the Platform's discount. */
+const INDIVIDUAL = 1_999;
+const KEEP = 499;
 
 /** Platform prices are agreed per person per year and shown per person per month. */
 const perMonth = (perYear: number) => perYear / 12;
@@ -109,9 +110,6 @@ const TERMS: Term[] = [
   { id: "3y", label: "3-year", off: 0.1 },
 ];
 
-const INDIVIDUAL = 1_999;
-const KEEP = 499;
-
 /** One person buying alone: everything while they pay, then a lower plan to keep their tools. */
 function Individuals() {
   return (
@@ -189,7 +187,7 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
   const pay = (perMonthRate: number) => perMonthRate * (1 - bill.off) * (1 - term.off);
   const saving = 1 - (1 - bill.off) * (1 - term.off);
   const platRate = pl.perYear === null ? null : pay(perMonth(pl.perYear));
-  const discount = platRate === null ? 0.97 : 1 - platRate / perMonth(LIST);
+  const discount = platRate === null ? 0.97 : 1 - platRate / INDIVIDUAL;
   const platBill = platRate !== null && pl.people !== null ? platRate * pl.people * bill.months : null;
 
   return (
@@ -262,7 +260,7 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
             </div>
             <div className={s.discount} style={{ ["--a" as string]: (0.12 + 0.78 * discount).toFixed(2) } as CSSProperties} data-deep={discount > 0.55 || undefined} aria-live="polite">
               <b className="k-num">{pl.perYear === null ? "Best rate" : `${Math.round(discount * 100)}% off`}</b>
-              <small>{pl.perYear === null ? "priced with you" : `off ${rand(perMonth(LIST))} a person a month`}</small>
+              <small>{pl.perYear === null ? "priced with you" : `vs ${rand(INDIVIDUAL)} for one person`}</small>
             </div>
             <div className={s.platPrice} aria-live="polite">
               <div><span className="k-num">{platRate === null ? "Speak to sales" : rand(platRate)}</span>{platRate !== null && <small>/ person / month</small>}</div>
