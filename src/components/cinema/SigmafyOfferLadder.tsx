@@ -39,11 +39,11 @@ const perMonth = (perYear: number) => perYear / 12;
 type PlatStop = { label: string; short: string; people: number | null; perYear: number | null };
 const PLATFORM: PlatStop[] = [
   { label: "5 people", short: "5", people: 5, perYear: 20_000 },
-  { label: "10 people", short: "10", people: 10, perYear: 18_500 },
-  { label: "20 people", short: "20", people: 20, perYear: 17_000 },
-  { label: "50 people", short: "50", people: 50, perYear: 16_000 },
-  { label: "100 people", short: "100", people: 100, perYear: 14_400 },
-  { label: "500 people", short: "500", people: 500, perYear: 11_000 },
+  { label: "10 people", short: "10", people: 10, perYear: 17_000 },
+  { label: "20 people", short: "20", people: 20, perYear: 12_000 },
+  { label: "50 people", short: "50", people: 50, perYear: 10_000 },
+  { label: "100 people", short: "100", people: 100, perYear: 9_500 },
+  { label: "500 people", short: "500", people: 500, perYear: 8_500 },
   { label: "1,000 people", short: "1,000", people: 1_000, perYear: 7_600 },
   { label: "5,000 people", short: "5,000", people: 5_000, perYear: 1_800 },
   { label: "10,000 people", short: "10,000", people: 10_000, perYear: 1_000 },
