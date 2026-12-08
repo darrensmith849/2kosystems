@@ -28,7 +28,7 @@ const SECTIONS: { title: string; entries: [string, string, string][] }[] = [
   {
     title: "Starting points",
     entries: [
-      ["Pricing", "/pricing", "Training, partnerships and Sigmafy Statistics."],
+      ["Pricing", "/pricing", "Sigmafy Statistics, the Sigmafy Platform, Guided Deployment and the plan for one person."],
       ["Results", "/results", "What previous engagements produced."],
       ["Contact", "/contact", "Enquiries."],
     ],

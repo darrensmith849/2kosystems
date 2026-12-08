@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import PricingTabs from "@/components/cinema/PricingTabs";
-import { RATES } from "@/lib/pricing";
+import SigmafyOfferLadder from "@/components/cinema/SigmafyOfferLadder";
 import { completePageMetadata } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = completePageMetadata({
-  title: "Pricing — Training, Partnerships & Sigmafy",
-  description: `Lean and Six Sigma training from one cohort to the whole organisation, improvement partnerships from ${RATES.partnershipProgramme} per month, and Sigmafy Statistics.`,
+  title: "Pricing — Sigmafy Statistics, Platform and Guided Deployment",
+  description: "Sigmafy pricing in rand: Statistics on its own, the full Platform for your company from one price per person, 2KO coaching on top, and a plan for one person learning alone.",
   alternates: { canonical: "/pricing" },
 });
 
-export default async function PricingPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string | string[] }>;
-}) {
-  const category = (await searchParams).category;
-  return <PricingTabs initialCategory={typeof category === "string" ? category : undefined} />;
+/** One pricing page: everything 2KO sells is priced through Sigmafy (8 December 2026). */
+export default function PricingPage() {
+  return <SigmafyOfferLadder />;
 }

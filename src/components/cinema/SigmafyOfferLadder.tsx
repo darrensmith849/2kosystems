@@ -13,9 +13,9 @@ import s from "./SigmafyOfferLadder.module.css";
  * trainer-led deployment tiers. Prices move into lib/pricing.ts once signed off.
  * Corporates choose how often they pay: monthly, quarterly, twice a year or
  * yearly, with a little off for paying further ahead.
- * One person on their own takes Individual (R1,999 a month, 12-month
- * minimum), then can step down to Keep (R499 a month) after 12 paid months
- * or once they finish Black Belt (agreed 8 December 2026).
+ * One person on their own pays R1,999 a month to learn (12-month minimum),
+ * then R499 a month as a member from month 13, or once they finish Black
+ * Belt (agreed 8 December 2026).
  */
 
 const rand = (n: number) => `R${Math.round(n).toLocaleString("en-US")}`;
@@ -110,34 +110,34 @@ const TERMS: Term[] = [
   { id: "3y", label: "3-year", off: 0.1 },
 ];
 
-/** One person buying alone: everything while they pay, then a lower plan to keep their tools. */
+/** One person buying alone: a year of learning, then membership for a quarter of the price. */
 function Individuals() {
   return (
-    <section className="k-shell" aria-label="For one person">
+    <section id="just-you" className="k-shell" aria-label="For one person">
       <div className={s.solo}>
         <div className={s.soloHead}>
           <p className={s.cardEyebrow} style={{ ["--tone" as string]: "var(--warm-70)" } as CSSProperties}>Just you</p>
           <h2>Learning on your own?</h2>
-          <p className={s.cardText}>One price for everything, as long as you keep paying. Once you&rsquo;ve finished, keep your tools for a quarter of the price.</p>
+          <p className={s.cardText}>Pay to learn for your first year. After that, stay a member for a quarter of the price.</p>
         </div>
-        <div className={s.soloGrid}>
-          <article className={s.soloCard} data-tone="platform">
-            <p className={s.cardEyebrow}>Everything</p>
-            <h3>Sigmafy Individual</h3>
+        <ol className={s.path}>
+          <li className={s.step} data-tone="platform">
+            <p className={s.stepWhen}>Months 1 to 12</p>
+            <h3>Learn</h3>
             <div className={s.price}><span className="k-num">{rand(INDIVIDUAL)}</span><small>/ month</small></div>
-            <p className={s.soloTerm}>12-month minimum</p>
-            <Ticks tone="var(--sx-platform)" items={["Every course, White to Black Belt", "Sigmafy Statistics, all 17 apps", "Guided projects with an AI coach", "Practice and certification exams"]} />
-            <p className={s.soloSmall}>Green and Black Belt certificates are issued once your project is signed off.</p>
-            <TrackedLink href="/contact?interest=training" eventOffer="sigmafy individual" className="k-btn k-btn--solid">Get started</TrackedLink>
-          </article>
-          <article className={s.soloCard} data-tone="stats">
-            <p className={s.cardEyebrow}>After your first year</p>
-            <h3>Sigmafy Keep</h3>
+            <p className={s.stepLine}>Every course, White to Black Belt, with Statistics, projects and exams.</p>
+          </li>
+          <li className={s.arrow} aria-hidden>→</li>
+          <li className={s.step} data-tone="stats">
+            <p className={s.stepWhen}>From month 13</p>
+            <h3>Member</h3>
             <div className={s.price}><span className="k-num">{rand(KEEP)}</span><small>/ month</small></div>
-            <p className={s.soloTerm}>After 12 paid months, or once you finish Black Belt</p>
-            <Ticks tone="var(--sx-stats)" items={["Sigmafy Statistics, all 17 apps", "Project tools for your own projects", "Refreshers and every new course", "Month to month"]} />
-            <p className={s.soloSmall}>{Math.round((1 - KEEP / INDIVIDUAL) * 100)}% less than Individual.</p>
-          </article>
+            <p className={s.stepLine}>Keep Statistics, your project tools, refreshers and every new course. Month to month.</p>
+          </li>
+        </ol>
+        <div className={s.soloFoot}>
+          <span>12-month minimum to learn. Finish Black Belt sooner and you become a member sooner. Green and Black Belt certificates are issued once your project is signed off.</span>
+          <TrackedLink href="/contact?interest=training" eventOffer="sigmafy individual" className="k-btn k-btn--solid">Start learning</TrackedLink>
         </div>
       </div>
     </section>
@@ -198,6 +198,10 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
           <p className="k-mono k-mono--ember">Pricing · Sigmafy</p>
           <h1>We build the whole system around your business.</h1>
           <p className={s.lede}>The exact statistics tools your people need. Training written around your processes and your examples. Projects that run the way your company works. All in one place.</p>
+          <div className={s.who}>
+            <a href="#prices"><b>For your company</b><span>from {rand(pay(perMonth(PLATFORM[PLATFORM.length - 2].perYear ?? 0)))} a person a month</span></a>
+            <a href="#just-you"><b>Just you</b><span>{rand(INDIVIDUAL)} a month to learn, then {rand(KEEP)} as a member</span></a>
+          </div>
         </section>
       )}
 
@@ -225,7 +229,7 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
       </section>
 
       {/* ---------- Two cards ---------- */}
-      <section className={`k-shell ${s.cards}`} aria-label="Prices">
+      <section id="prices" className={`k-shell ${s.cards}`} aria-label="Prices">
         {/* Statistics only */}
         <article className={s.card} data-tone="stats">
           <p className={s.cardEyebrow}>Statistics only</p>
@@ -323,7 +327,7 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy guided deployment" className={`k-btn ${s.emberBtn}`}>Speak to sales</TrackedLink>
           </div>
         </div>
-        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call. Individual and Keep are for one person paying for themselves, ex VAT, paid monthly.</p>
+        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call. Learn and Member are for one person paying for themselves, ex VAT, paid monthly.</p>
       </section>
     </div>
   );

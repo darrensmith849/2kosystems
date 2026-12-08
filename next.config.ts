@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/solutions", destination: "/systems", permanent: true },
+      { source: "/pricing/sigmafy", destination: "/pricing", permanent: true },
       { source: "/how-we-work", destination: "/method", permanent: true },
       { source: "/industries", destination: "/sectors", permanent: true },
       { source: "/about", destination: "/studio", permanent: true },

@@ -218,7 +218,7 @@ export default function HomePage() {
               </Rise>
             ))}
           </div>
-          <Rise className="mt-10"><TrackedLink href="/pricing" eventOffer="retainers" className="k-link">Compare cohorts and partnerships →</TrackedLink></Rise>
+          <Rise className="mt-10"><TrackedLink href="/pricing" eventOffer="retainers" className="k-link">See pricing →</TrackedLink></Rise>
         </div>
       </section>
 
