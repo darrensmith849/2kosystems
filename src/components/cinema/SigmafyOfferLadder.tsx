@@ -148,8 +148,8 @@ export default function SigmafyOfferLadder() {
   const term = TERMS[termIdx];
   const pay = (perMonthRate: number) => perMonthRate * (1 - bill.off) * (1 - term.off);
   const saving = 1 - (1 - bill.off) * (1 - term.off);
-  const discount = pl.perYear === null ? 0.97 : 1 - pl.perYear / LIST;
   const platRate = pl.perYear === null ? null : pay(perMonth(pl.perYear));
+  const discount = platRate === null ? 0.97 : 1 - platRate / perMonth(LIST);
   const platBill = platRate !== null && pl.people !== null ? platRate * pl.people * bill.months : null;
 
   return (
