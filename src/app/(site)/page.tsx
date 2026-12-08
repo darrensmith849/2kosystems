@@ -2,34 +2,55 @@ import type { Metadata } from "next";
 import { completePageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import ClientStrip from "@/components/cinema/ClientStrip";
-import DeploymentPlanner from "@/components/cinema/DeploymentPlanner";
+import DoorChooser, { type Door } from "@/components/cinema/DoorChooser";
+import GroupMap, { SSSA_URL } from "@/components/cinema/GroupMap";
 import PageHero from "@/components/cinema/PageHero";
 import Photo from "@/components/cinema/Photo";
 import Rise from "@/components/cinema/Rise";
 import TrackedLink from "@/components/cinema/TrackedLink";
-import { RATES } from "@/lib/pricing";
+import s from "./home.module.css";
+
+/*
+ * The home page tells the group story (docs/strategy/2ko-group-site-brief.md):
+ * 2KO founded and owns Six Sigma South Africa (training) and Sigmafy
+ * (technology), and is the door for company-wide programmes that need both.
+ * Dates and totals still to be confirmed are marked `confirm`; they render as
+ * visible "to confirm" placeholders until Darren supplies them.
+ */
 
 export const metadata: Metadata = completePageMetadata({
-  title: "Lean and Six Sigma Deployment at Scale",
+  title: "The company behind Six Sigma South Africa and Sigmafy",
   description:
-    "2KO runs large-scale Lean and Six Sigma programmes inside organisations across Africa: White Belt for everyone, Green and Black Belts who lead real projects, all on Sigmafy so every project and saving is measured.",
+    "2KO founded and owns Six Sigma South Africa, the training provider, and Sigmafy, the Lean Six Sigma platform and statistics software. Together they train your people, run their projects and prove the savings.",
   alternates: { canonical: "/" },
 });
 
-const symptoms = [
-  ["Training ends at the certificate", "People pass the course and go back to work exactly as before."],
-  ["Projects stall after class", "Nobody looks at the work between sessions, so most projects never finish."],
-  ["A few experts carry everything", "Improvement depends on a handful of people who are always busy."],
-  ["Nobody can see the programme", "HR counts attendance. Nobody counts projects or savings."],
-  ["Savings are claimed, not measured", "There is no baseline, so no result can be proved."],
-  ["Every wave starts from scratch", "There is no ladder from one belt to the next, so capability never builds."],
+type Moment = { big: string; when: string; title: string; line: string; confirm?: boolean; now?: boolean };
+
+const story: Moment[] = [
+  { big: "20··", when: "Year to confirm", confirm: true, title: "Six Sigma South Africa opens", line: "2KO starts teaching Lean and Six Sigma to South African companies." },
+  { big: "1,000s", when: "Total to confirm", confirm: true, title: "Thousands certified", line: "White to Black Belt, in classrooms, on site and online, across Africa." },
+  { big: "20··", when: "Year to confirm", confirm: true, title: "We build Sigmafy", line: "So projects keep going after class, and every saving is measured." },
+  { big: "2026", when: "This year", title: "Sigmafy splits in two", line: "The Platform for every belt and project. Statistics for the people who analyse the data." },
+  { big: "7,000+", when: "Today", now: true, title: "People on Sigmafy, from 334 companies", line: "On Sigmafy since August 2022, learning, running projects and sitting exams." },
 ];
 
-const belts = [
-  ["Everyone", "White Belt", "Every person learns the basics in a hands-on simulation and starts spotting waste in their own work.", "/training"],
-  ["Teams", "Yellow Belt", "Team members run a guided mini-project and join the bigger projects as they start.", "/training"],
-  ["Project leads", "Green Belt", "Leads run real DMAIC projects on Sigmafy. The right tool appears at each step, the coach checks the work as it is written, and our trainers sign it off.", "/training"],
-  ["Experts", "Black Belt", "Your own experts lead the hardest problems and coach the next wave, with our trainers behind them.", "/training"],
+const doors: Door[] = [
+  { tone: "sssa", who: "One person who wants a belt", where: "Six Sigma South Africa", line: "Open courses from White to Black Belt, accredited, in class or online.", cta: "See courses", href: SSSA_URL, offer: "sssa door", photo: "/imagery/training/workshop-v1.webp" },
+  { tone: "stats", who: "A team that analyses data", where: "Sigmafy Statistics", line: "The statistics apps, with a video guide for every tool and an AI that picks the test.", cta: "Try Statistics", href: "/pricing/sigmafy", offer: "statistics door", photo: "/imagery/sigmafy/analysis-v1.webp" },
+  { tone: "platform", who: "A company running its own programme", where: "Sigmafy Platform", line: "Every course, every belt and every project in one place, priced by people at a time.", cta: "See Platform pricing", href: "/pricing/sigmafy", offer: "platform door", photo: "/imagery/home/service-coordination-v1.webp" },
+  { tone: "programme", who: "A large company that wants experts in the room", where: "The 2KO programme", line: "Sigmafy and our trainers together, under one contract, until the savings are real.", cta: "Plan a programme", href: "#companies", offer: "programme door", photo: "/imagery/home/professional-handoff-v1.webp" },
+];
+
+const lessons = [
+  { sector: "A bank", logo: "Your bank", process: "Home-loan approval", measure: "11 days", unit: "from application to offer", question: "Where do the days go?" },
+  { sector: "A mine", logo: "Your mine", process: "Haul-truck cycle", measure: "38 minutes", unit: "from shovel to crusher", question: "Where do the minutes go?" },
+];
+
+const contract = [
+  { tone: "sssa", name: "Six Sigma South Africa", role: "The training", items: ["Trainers and Master Black Belts", "Your curriculum, built around your work", "Project coaching and sign-off", "Accredited certificates"] },
+  { tone: "platform", name: "Sigmafy", role: "The technology", items: ["Every course, for everyone in the programme", "Guided projects with an AI coach", "Statistics for every project", "One view of every project and saving"] },
+  { tone: "programme", name: "The 2KO programme", role: "One contract with 2KO", items: ["A programme lead", "The rollout plan, wave by wave", "Savings reported to your executives", "We stay until the projects are finished"] },
 ];
 
 const sectors = [
@@ -43,191 +64,132 @@ const sectors = [
   "Professional services",
 ];
 
-const platform = [
-  ["01", "LEARN", "Learn by doing", "A hands-on simulation, short videos and practice, so people learn the method on a problem before they meet their own."],
-  ["02", "PROJECT", "Guided projects", "The right tool at the right step, a coach that checks each answer as it is written, and trainer sign-off before the next phase."],
-  ["03", "CERTIFY", "Exams and certificates", "Belt exams, marking and accredited certificates, kept on one record for every person in the programme."],
-  ["04", "ANALYSE", "Statistics", "The analysis tools a project needs, built in. Also sold on its own seat as Sigmafy Statistics."],
-  ["05", "SEE", "One view of the programme", "Who is climbing, which projects are live, what has been signed off and what has been saved against its baseline."],
-];
-
-const group = [
-  { name: "2KO", role: "Runs your deployment", line: "Plans the waves, coaches the projects, signs off every belt and reports the savings to your executives.", href: "/contact", cta: "Plan a deployment" },
-  { name: "Sigmafy", role: "The platform, built by 2KO", line: "Where every belt learns, runs projects, sits exams and is measured. Sigmafy Statistics is also sold on its own.", href: "/sigmafy", cta: "Explore Sigmafy" },
-  { name: "Six Sigma South Africa", role: "Open courses", line: "Accredited public courses for individuals and smaller teams who want a belt without a full deployment.", href: "https://www.sixsigmasouthafrica.co.za/", cta: "See open courses" },
-];
-
-const offers = [
-  { name: "Pilot cohort", price: "Quoted", time: "3 months", line: "One Green Belt cohort of about 20, running real projects on Sigmafy, so you see results before you scale.", href: "/contact" },
-  { name: "White Belt for everyone", price: "Per person", time: "per year", line: "Every employee on Sigmafy: the simulation, certificates and your own progress dashboards.", href: "/training" },
-  { name: "Deployment waves", price: "Per cohort", time: "rolling", line: "Yellow, Green and Black Belt cohorts in waves, each one running projects that are measured.", href: "/training" },
-  { name: "Improvement partnership", price: `from ${RATES.partnershipProgramme}`, time: "per month", line: "We stay inside the programme: coaching, marking, sign-off, governance and savings reported to your executives, under one relationship.", href: "/pricing" },
-];
-
 export default function HomePage() {
   return (
     <>
       <PageHero
-        eyebrow="LEAN AND SIX SIGMA · DEPLOYED AT SCALE"
-        title="Large-scale Lean Six Sigma training for your organisation."
-        titleClass="max-w-[18ch]"
-        lead="We train your people, run their real projects with them on Sigmafy, and report the savings to your executives."
+        eyebrow="THE 2KO GROUP"
+        title="We brought Six Sigma to South African companies. Then we built the software to run it."
+        titleClass="max-w-[22ch] !text-[clamp(36px,3.6vw,56px)]"
+        lead="2KO is the company behind Six Sigma South Africa and Sigmafy. We train your people, give them the tools, and stay with you until the projects are finished and the savings are real."
         ctas={[
-          { href: "/contact?interest=training", label: "Plan a deployment", offer: "deployment enquiry" },
-          { href: "/training", label: "See the belts", ghost: true, offer: "training" },
+          { href: "#companies", label: "Plan a programme", offer: "programme enquiry" },
+          { href: SSSA_URL, label: "Just want a course?", ghost: true, offer: "sssa" },
         ]}
-        aside={<DeploymentPlanner />}
+        aside={<GroupMap />}
       />
 
       <ClientStrip />
 
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
+      {/* ---------- 01 The story so far ---------- */}
+      <section className="k-band overflow-hidden">
+        <div className="k-shell">
+          <Rise><p className="k-mono k-mono--ember">01 — The story so far</p></Rise>
+          <Rise step={1}><h2 className="k-title mt-8 max-w-[24ch]">First we taught it. Then we built the platform we wished we had.</h2></Rise>
+          <ol className={s.timeline}>
+            {story.map((moment, index) => (
+              <Rise key={moment.title} step={(index % 3) as 0 | 1 | 2}>
+                <li className={s.moment} data-now={moment.now || undefined}>
+                  <span className={s.node} aria-hidden />
+                  <p className={s.big} data-confirm={moment.confirm || undefined}>{moment.big}</p>
+                  <p className={s.when} data-confirm={moment.confirm || undefined}>{moment.when}</p>
+                  <h3>{moment.title}</h3>
+                  <p className={s.momentLine}>{moment.line}</p>
+                </li>
+              </Rise>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- Why Sigmafy exists ---------- */}
+      <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden">
         <Rise variant="settle" className="absolute inset-0 -z-20">
-          <Photo src="/imagery/home/hero-v2.webp" priority sizes="100vw" scrim="left" position="center" />
+          <Photo src="/imagery/home/improvement-team-v1.webp" sizes="100vw" scrim="bottom" position="center" />
         </Rise>
-        <div
-          className="absolute inset-0 -z-10"
-          aria-hidden="true"
-          style={{ background: "linear-gradient(90deg, rgba(8,9,10,.18), rgba(8,9,10,.48) 48%, rgba(8,9,10,.92) 100%)" }}
-        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/45 via-transparent to-black/20" aria-hidden="true" />
+        <div className="k-shell relative pb-20 pt-40">
+          <Rise><p className="k-mono k-mono--ember">Why Sigmafy exists</p></Rise>
+          <Rise step={1}><h2 className="k-state mt-8 max-w-[17ch]">Most training stops at the certificate. Ours keeps going.</h2></Rise>
+          <Rise step={2}><p className="k-lead mt-8 max-w-[50ch]">For years we watched good people pass a course and go back to work exactly as before. So we built Sigmafy: the projects carry on after class, a coach checks every answer, and the savings are measured, not claimed.</p></Rise>
+        </div>
+      </section>
 
-        <div className="k-shell grid gap-14 py-24 lg:grid-cols-[minmax(0,0.82fr)_minmax(440px,1fr)] lg:items-center">
+      {/* ---------- 02 Pick your door ---------- */}
+      <section className="k-band k-band--2">
+        <div className="k-shell">
+          <Rise><p className="k-mono k-mono--ember">02 — Find your way in</p></Rise>
+          <Rise step={1}><h2 className="k-title mt-8 max-w-[22ch]">One group. Four ways in.</h2></Rise>
+          <DoorChooser doors={doors} />
+        </div>
+      </section>
+
+      {/* ---------- 03 Built around your business ---------- */}
+      <section className="k-band overflow-hidden">
+        <div className="k-shell grid gap-14 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:items-center">
           <div>
-            <Rise><p className="k-mono k-mono--ember">01 — Where it breaks</p></Rise>
-            <Rise step={1}>
-              <h2 className="k-state mt-8 max-w-[16ch]">Most training programmes stop at the certificate.</h2>
-            </Rise>
-            <Rise step={2}>
-              <p className="k-lead mt-8 max-w-[46ch]">
-                Large organisations have trained thousands of people in Lean and Six Sigma. Far fewer can show the projects, the savings or the next generation of experts it produced.
-              </p>
-            </Rise>
+            <Rise><p className="k-mono k-mono--ember">03 — Built around your business</p></Rise>
+            <Rise step={1}><h2 className="k-title mt-8 max-w-[18ch]">Same method. Your work, your words, your logo.</h2></Rise>
+            <Rise step={2}><p className="k-lead mt-7 max-w-[44ch]">Six Sigma South Africa writes your programme around your own processes in two to four weeks, and it runs on Sigmafy. Your people learn on problems they will recognise from Monday morning, so their first project is a real one.</p></Rise>
           </div>
-
           <Rise step={2}>
-            <div
-              className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl"
-              style={{ background: "rgba(10,11,12,.76)" }}
-            >
-              <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-                <span className="k-mono">Programme warning signs</span>
-                <span className="flex items-center gap-2 k-mono text-[var(--warm-70)]"><span className="k-dot" /> live pattern</span>
-              </div>
-              <div className="grid sm:grid-cols-2">
-                {symptoms.map(([title, body], index) => (
-                  <article key={title} className="border-b border-white/10 p-6 sm:[&:nth-child(odd)]:border-r">
-                    <div className="flex items-center justify-between">
-                      <span className="k-mono k-mono--ember">0{index + 1}</span>
-                      <span className="h-px w-10 bg-[var(--hair-2)]" />
-                    </div>
-                    <h3 className="k-sub mt-5">{title}</h3>
-                    <p className="k-sm mt-3">{body}</p>
-                  </article>
-                ))}
-              </div>
+            <div className={s.lessons}>
+              {lessons.map((lesson) => (
+                <article key={lesson.sector} className={s.lesson}>
+                  <header>
+                    <span className={s.logo}>{lesson.logo}</span>
+                    <span className={s.lessonTag}>Green Belt · Measure</span>
+                  </header>
+                  <p className={s.lessonKicker}>{lesson.process}</p>
+                  <p className={s.lessonMeasure}><b className="k-num">{lesson.measure}</b> {lesson.unit}</p>
+                  <h3>{lesson.question}</h3>
+                  <ol className={s.lessonSteps}>
+                    <li>Map every step</li>
+                    <li>Time each one</li>
+                    <li>Find the waiting</li>
+                  </ol>
+                  <p className={s.lessonFoot}>Written for {lesson.sector.toLowerCase()}</p>
+                </article>
+              ))}
             </div>
           </Rise>
         </div>
       </section>
 
-      <section className="k-band overflow-hidden">
-        <div className="k-shell grid gap-16 lg:grid-cols-[minmax(280px,0.75fr)_minmax(0,1.25fr)] lg:gap-24">
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <Rise><p className="k-mono k-mono--ember">02 — How a deployment works</p></Rise>
-            <Rise step={1}><h2 className="k-title mt-8 max-w-[17ch]">Everyone starts. The best climb.</h2></Rise>
-            <Rise step={2}>
-              <p className="k-lead mt-7 max-w-[42ch]">A deployment is a ladder, not a course. Everyone gets the basics, and people climb as their projects prove it. Each belt opens more of Sigmafy: new tools, new challenges, bigger projects. Our trainers sign off every step.</p>
-            </Rise>
-            <Rise step={3}><Link href="/training" className="k-link mt-8">See the belts</Link></Rise>
-          </div>
-
-          <div className="relative">
-            <div className="absolute bottom-0 left-[27px] top-8 w-px bg-gradient-to-b from-[var(--ember)] via-[var(--hair-2)] to-transparent" aria-hidden="true" />
-            {belts.map(([title, brand, body, href], index) => (
-              <Rise key={title} step={(index % 3) as 0 | 1 | 2}>
-                <Link href={href} className="group relative grid gap-5 border-t border-[var(--hair)] py-9 pl-20 sm:grid-cols-[minmax(0,.8fr)_minmax(0,1fr)] sm:items-baseline">
-                  <span
-                    className="absolute left-0 top-7 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--hair-2)] bg-[var(--black)] k-num text-[18px]"
-                    style={{ color: index > 1 ? "var(--signal)" : "var(--ember)" }}
-                  >
-                    0{index + 1}
-                  </span>
-                  <div><p className="k-mono">{brand}</p><h3 className="k-sub mt-2 transition-colors group-hover:text-[var(--ember)]">{title} <span aria-hidden="true">↗</span></h3></div>
-                  <p className="k-sm">{body}</p>
-                </Link>
-              </Rise>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden">
-        <Rise variant="settle" className="absolute inset-0 -z-20">
-          <Photo src="/imagery/home/improvement-team-v1.webp" sizes="100vw" scrim="bottom" position="center" />
-        </Rise>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/35 via-transparent to-black/20" aria-hidden="true" />
-        <div className="k-shell relative pb-20 pt-40">
-          <Rise><p className="k-mono k-mono--ember">At the point of work</p></Rise>
-          <Rise step={1}>
-            <h2 className="k-state mt-8 max-w-[16ch]">Improvement should become the job, not a course people attended.</h2>
-          </Rise>
-          <Rise step={2}>
-            <p className="k-lead mt-8 max-w-[48ch]">Projects run on the work people already do. The coach checks every answer, managers see every project, and the savings are measured against a baseline, not claimed in a presentation.</p>
-          </Rise>
-        </div>
-      </section>
-
-      <section className="k-band overflow-hidden">
+      {/* ---------- 04 For companies: one contract ---------- */}
+      <section id="companies" className="k-band k-band--2 scroll-mt-20">
         <div className="k-shell">
-          <Rise><p className="k-mono k-mono--ember">03 — The platform</p></Rise>
-          <Rise step={1}><h2 className="k-state mt-8 max-w-[19ch]">Sigmafy is where every belt learns, works and is measured.</h2></Rise>
-          <Rise step={2}><p className="k-lead k-measure mt-8">One platform, built by 2KO for programmes of thousands. It does the scaling, so our trainers can spend their time where people need judgement.</p></Rise>
-
-          <div className="mt-16">
-            {platform.map(([number, signal, title, body]) => (
-              <Rise key={number}>
-                <article className="group relative grid overflow-hidden border-t border-[var(--hair)] py-8 md:grid-cols-[90px_minmax(0,.7fr)_minmax(0,1fr)] md:items-baseline">
-                  <span className="k-mono k-mono--ember">{number}</span>
-                  <div>
-                    <span className="block text-[clamp(42px,6vw,82px)] font-semibold leading-none tracking-[-.028em] text-white/[.07] transition-colors duration-500 group-hover:text-[var(--ember)]/20">{signal}</span>
-                    <h3 className="k-sub mt-3">{title}</h3>
-                  </div>
-                  <p className="k-sm mt-5 md:mt-0">{body}</p>
+          <Rise><p className="k-mono k-mono--ember">04 — For companies</p></Rise>
+          <Rise step={1}><h2 className="k-title mt-8 max-w-[24ch]">One contract. The training, the technology and the people.</h2></Rise>
+          <Rise step={2}><p className="k-lead k-measure mt-7">For a company-wide programme you deal with 2KO once. We bring in Six Sigma South Africa for the training and coaching and Sigmafy for the platform, and we stay inside the programme until the projects are finished and the savings are signed off.</p></Rise>
+          <div className={s.equation}>
+            {contract.map((part, index) => (
+              <Rise key={part.name} step={(index % 3) as 0 | 1 | 2} className={s.term}>
+                {index > 0 && <span className={s.operator} aria-hidden>{index === 2 ? "=" : "+"}</span>}
+                <article className={s.part} data-tone={part.tone}>
+                  <p className={s.partRole}>{part.role}</p>
+                  <h3>{part.name}</h3>
+                  <ul>{part.items.map((item) => <li key={item}>{item}</li>)}</ul>
                 </article>
               </Rise>
             ))}
           </div>
-          <Rise className="mt-10"><Link href="/sigmafy" className="k-link">Explore Sigmafy →</Link></Rise>
+          <Rise step={2}>
+            <div className="mt-11 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <TrackedLink href="/contact?interest=training" eventOffer="programme enquiry" className="k-btn k-btn--solid">Plan a programme</TrackedLink>
+              <Link href="/pricing/sigmafy" className="k-btn k-btn--ghost">See Sigmafy pricing</Link>
+            </div>
+          </Rise>
         </div>
       </section>
 
-      <section className="k-band k-band--2">
-        <div className="k-shell">
-          <Rise><p className="k-mono">04 — How you start</p></Rise>
-          <Rise step={1}><h2 className="k-title mt-8 max-w-[25ch]">Start with one cohort. Scale on the evidence.</h2></Rise>
-          <div className="mt-14">
-            {offers.map((offer, index) => (
-              <Rise key={offer.name}>
-                <Link href={offer.href} className="k-row group md:grid-cols-[64px_minmax(0,.8fr)_minmax(0,1fr)_120px_auto] md:items-baseline">
-                  <span className="k-mono k-mono--ember">0{index + 1}</span>
-                  <h3 className="k-sub transition-colors group-hover:text-[var(--ember)]">{offer.name}</h3>
-                  <p className="k-sm">{offer.line}</p>
-                  <span className="k-mono">{offer.time}</span>
-                  <span className="k-num text-[19px] md:text-right">{offer.price}</span>
-                </Link>
-              </Rise>
-            ))}
-          </div>
-          <Rise className="mt-10"><TrackedLink href="/pricing" eventOffer="retainers" className="k-link">Compare cohorts and partnerships →</TrackedLink></Rise>
-        </div>
-      </section>
-
+      {/* ---------- 05 Results ---------- */}
       <section id="results" className="k-band">
         <div className="k-shell grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(340px,.65fr)] lg:items-center">
           <div>
             <Rise><p className="k-mono">05 — Results on record</p></Rise>
             <Rise step={1}><h2 className="k-state mt-8 max-w-[18ch]">A result needs a baseline, a period and evidence.</h2></Rise>
-            <Rise step={2}><p className="k-lead k-measure mt-8">We separate what we observed, what we calculated and what a client reported. Every published result will state how it was measured and what else contributed.</p></Rise>
+            <Rise step={2}><p className="k-lead k-measure mt-8">We separate what we observed, what we calculated and what a client reported. Every published result states how it was measured and what else contributed.</p></Rise>
             <Rise step={3}><Link href="/results" className="k-link mt-9">Open the public evidence record →</Link></Rise>
           </div>
           <Rise step={2}>
@@ -254,26 +216,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="group" className="k-band k-band--2">
-        <div className="k-shell">
-          <Rise><p className="k-mono k-mono--ember">06 — The 2KO group</p></Rise>
-          <Rise step={1}><h2 className="k-title mt-8 max-w-[22ch]">One group. Three ways in.</h2></Rise>
-          <Rise step={2}><p className="k-lead k-measure mt-7">2KO runs the deployment, Sigmafy carries it, and Six Sigma South Africa trains the people who come to us one at a time.</p></Rise>
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {group.map((item, index) => (
-              <Rise key={item.name} step={index as 0 | 1 | 2}>
-                <TrackedLink href={item.href} eventOffer={item.name} className="group flex h-full flex-col rounded-2xl border border-[var(--hair)] p-7 transition-colors hover:border-[var(--ember)]">
-                  <p className="k-mono k-mono--ember">{item.role}</p>
-                  <h3 className="k-sub mt-5">{item.name}</h3>
-                  <p className="k-sm mt-3 flex-1">{item.line}</p>
-                  <span className="k-link mt-8 group-hover:text-[var(--ember)]">{item.cta} →</span>
-                </TrackedLink>
-              </Rise>
-            ))}
+      {/* ---------- 06 The group ---------- */}
+      <section className="k-band k-band--2">
+        <div className="k-shell grid gap-14 lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:items-start">
+          <div>
+            <Rise><p className="k-mono k-mono--ember">06 — Who we are</p></Rise>
+            <Rise step={1}><h2 className="k-title mt-8 max-w-[20ch]">2KO is the company that owns both.</h2></Rise>
+            <Rise step={2}><p className="k-lead mt-7 max-w-[46ch]">2KO founded Six Sigma South Africa and built Sigmafy. The same people who train your Green Belts wrote the software they work in, so the course and the platform never pull in different directions.</p></Rise>
+            <Rise step={3}><Link href="/studio" className="k-link mt-8">About 2KO and our people →</Link></Rise>
+          </div>
+          <div className={s.family}>
+            <Rise>
+              <TrackedLink href={SSSA_URL} eventOffer="sssa site" className={s.member} data-tone="sssa">
+                <p>Training provider</p>
+                <h3>Six Sigma South Africa</h3>
+                <span>sixsigmasouthafrica.co.za ↗</span>
+              </TrackedLink>
+            </Rise>
+            <Rise step={1}>
+              <TrackedLink href="https://sigmafy.co" eventOffer="sigmafy site" className={s.member} data-tone="platform">
+                <p>Technology</p>
+                <h3>Sigmafy</h3>
+                <span>sigmafy.co ↗</span>
+              </TrackedLink>
+            </Rise>
           </div>
         </div>
       </section>
 
+      {/* ---------- Close ---------- */}
       <section className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden">
         <Rise variant="settle" className="absolute inset-0 -z-20">
           <Photo src="/imagery/home/regional-close-v1.webp" sizes="100vw" scrim="bottom" position="center" />
@@ -281,11 +252,11 @@ export default function HomePage() {
         <div className="k-shell relative pb-20 pt-44">
           <Rise><p className="k-mono k-mono--ember">Start</p></Rise>
           <Rise step={1}><h2 className="k-state mt-8 max-w-[16ch]">Tell us how many people you want to grow.</h2></Rise>
-          <Rise step={2}><p className="k-lead mt-9 max-w-[52ch]">Ten people or ten thousand, we will plan the waves, the belts and the first projects with you, and show you how the results will be measured.</p></Rise>
+          <Rise step={2}><p className="k-lead mt-9 max-w-[52ch]">Ten people or ten thousand, we will plan the training, the platform and the first projects with you, and show you how the results will be measured.</p></Rise>
           <Rise step={3}>
             <div className="mt-11 flex flex-col gap-3 sm:flex-row">
-              <TrackedLink href="/contact" eventOffer="deployment enquiry" className="k-btn k-btn--solid">Plan a deployment</TrackedLink>
-              <Link href="/training" className="k-btn k-btn--ghost">See the belts</Link>
+              <TrackedLink href="/contact?interest=training" eventOffer="programme enquiry" className="k-btn k-btn--solid">Plan a programme</TrackedLink>
+              <TrackedLink href={SSSA_URL} eventOffer="sssa" className="k-btn k-btn--ghost">See courses</TrackedLink>
             </div>
           </Rise>
         </div>

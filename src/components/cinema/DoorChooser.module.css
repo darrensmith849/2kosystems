@@ -1,0 +1,82 @@
+/* The four doors as a chooser: a list of who you are, and one large photo
+   panel for the chosen door. Tones match the pricing page and group scene. */
+
+.chooser {
+  --sssa: var(--ember);
+  --stats: var(--info);
+  --platform: var(--signal);
+  --programme: var(--warm);
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: stretch;
+  margin-top: 3.5rem;
+}
+
+.list { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
+.option {
+  --tone: var(--sssa);
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: baseline;
+  width: 100%;
+  padding: 1.6rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--hair);
+  cursor: pointer;
+  color: var(--warm-45);
+  transition: color var(--dur) var(--ease);
+}
+.option[data-tone="stats"] { --tone: var(--stats); }
+.option[data-tone="platform"] { --tone: var(--platform); }
+.option[data-tone="programme"] { --tone: var(--programme); }
+.option::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--tone); transition: width 600ms var(--ease); }
+.option[aria-selected="true"] { color: var(--warm); }
+.option[aria-selected="true"]::after { width: 100%; }
+.option:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; border-radius: 4px; }
+.num { font-size: var(--t-mono); letter-spacing: .08em; font-weight: 700; color: var(--tone); }
+.who { font-size: clamp(20px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500; }
+.arrow { font-size: 1.2rem; opacity: 0; transform: translateX(-8px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); color: var(--tone); }
+.option[aria-selected="true"] .arrow { opacity: 1; transform: none; }
+
+.stage { position: relative; min-height: 480px; overflow: hidden; border-radius: 24px; border: 1px solid var(--hair-2); background: var(--panel); }
+.photo { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 700ms var(--ease), transform 1200ms var(--ease); }
+.photo[data-on] { opacity: 1; transform: none; }
+
+.panel {
+  --tone: var(--sssa);
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+.panel[data-tone="stats"] { --tone: var(--stats); }
+.panel[data-tone="platform"] { --tone: var(--platform); }
+.panel[data-tone="programme"] { --tone: var(--programme); }
+.panel::before { content: ""; position: absolute; left: clamp(1.5rem, 3vw, 2.4rem); top: 0; width: 48px; height: 3px; border-radius: 2px; background: var(--tone); }
+.panelWho { font-size: var(--t-mono); letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--warm-70); }
+.panel h3, .card h3 { font-size: var(--t-state); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; color: var(--tone); }
+.panel[data-tone="programme"] h3 { color: var(--warm); }
+.panelLine { max-width: 44ch; font-size: var(--t-lead); line-height: 1.55; color: var(--warm-70); }
+.cta { align-self: flex-start; margin-top: .6rem; }
+
+.cards { display: none; }
+
+@media (max-width: 900px) {
+  .chooser { grid-template-columns: 1fr; }
+  .list, .stage { display: none; }
+  .cards { display: grid; gap: .8rem; }
+  .card { --tone: var(--sssa); display: flex; flex-direction: column; gap: .5rem; padding: 1.4rem; border-radius: 18px; border: 1px solid var(--hair-2); border-top: 3px solid var(--tone); background: var(--panel); }
+  .card[data-tone="stats"] { --tone: var(--stats); }
+  .card[data-tone="platform"] { --tone: var(--platform); }
+  .card[data-tone="programme"] { --tone: var(--programme); }
+  .card h3 { font-size: var(--t-title); }
+  .cardCta { margin-top: .4rem; font-size: .9rem; font-weight: 600; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo, .option::after, .arrow { transition: none; }
+}

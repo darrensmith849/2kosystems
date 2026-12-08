@@ -2,11 +2,12 @@ import Link from "next/link";
 
 const columns = [
   {
-    heading: "Programmes",
+    heading: "The group",
     links: [
-      { href: "/training", label: "Lean & Six Sigma programmes" },
+      { href: "https://www.sixsigmasouthafrica.co.za/", label: "Six Sigma South Africa" },
       { href: "/sigmafy", label: "Sigmafy" },
-      { href: "/managed-improvement", label: "Improvement partnerships" },
+      { href: "/#companies", label: "The 2KO programme" },
+      { href: "/pricing/sigmafy", label: "Sigmafy pricing" },
       { href: "/pricing", label: "Pricing & terms" },
     ],
   },
