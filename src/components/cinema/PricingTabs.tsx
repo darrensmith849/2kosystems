@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react";
 import TrackedLink from "@/components/cinema/TrackedLink";
-import { RATES, SIGMAFY_RATES, TERMS } from "@/lib/pricing";
+import SigmafyOfferLadder from "@/components/cinema/SigmafyOfferLadder";
+import { RATES, TERMS } from "@/lib/pricing";
 
 const categories = [
   { id: "training", label: "Training" },
   { id: "retainers", label: "Partnerships" },
-  { id: "sigmafy", label: "Sigmafy Statistics" },
+  { id: "sigmafy", label: "Sigmafy" },
 ] as const;
 
 type CategoryId = (typeof categories)[number]["id"];
@@ -67,12 +68,6 @@ const trainingOffers = [
   { name: "Pilot cohort", price: "Scoped", meta: "One cohort", line: "One Green Belt cohort of about 20 on real projects, so you see results before you scale.", href: "/contact?interest=training" },
   { name: "Scheduled Belt Training", price: "Per intake", meta: "Live schedule price", line: "Yellow, Green and Black Belt programmes with published dates, delivery mode and seat availability.", href: "/training" },
   { name: "White Belt Online", price: "Free", meta: "Individual access", line: "A practical online introduction to Six Sigma and process improvement, available immediately.", href: "/training" },
-];
-
-const sigmafyPlans = [
-  { name: "Free", price: SIGMAFY_RATES.free, unit: "Forever · USD", includes: ["10 essential tools", "Descriptive statistics", "I-MR control chart", "Watermarked outputs"], href: "https://stats.sigmafy.co/#/category/quality" },
-  { name: "Practitioner", price: SIGMAFY_RATES.practitioner, unit: "Per month · USD", includes: ["250+ statistical tools", "9 AI assistants", "PDF reports", "Save and rerun analyses"], href: "https://stats.sigmafy.co/#/pricing", featured: true },
-  { name: "Team", price: SIGMAFY_RATES.team, unit: "Per month · USD", includes: ["5 user seats", "Shared workspace", "Organisation-branded reports", "Priority support"], href: "/contact?interest=sigmafy" },
 ];
 
 function CheckList({ items, ember = false }: { items: readonly string[]; ember?: boolean }) {
@@ -138,8 +133,8 @@ export default function PricingTabs({ initialCategory }: { initialCategory?: str
         </section>
 
         <section id="pricing-panel-sigmafy" role="tabpanel" aria-labelledby="pricing-tab-sigmafy" hidden={active !== "sigmafy"}>
-          <div className="pt-intro pt-intro--cards"><div><p className="k-mono k-mono--ember">SIGMAFY STATISTICS</p><h2>Statistical tools without statistical friction.</h2></div><p>Standalone software is priced in US dollars. Full access is included in Sigmafy platform membership.</p></div>
-          <div className="pt-grid pt-grid--three">{sigmafyPlans.map((plan) => <article key={plan.name} className={`pt-card pt-card--plan${plan.featured ? " pt-card--featured" : ""}`}>{plan.featured && <span className="pt-featured">Most popular</span>}<p className="k-mono k-mono--ember">SIGMAFY STATISTICS</p><h3>{plan.name}</h3><p className="pt-price">{plan.price}</p><p className="pt-unit">{plan.unit}</p><CheckList items={plan.includes} ember={plan.featured} /><CardLink href={plan.href} label={`Choose ${plan.name}`} offer={`Sigmafy ${plan.name}`} solid={plan.featured} /></article>)}</div>
+          <div className="pt-intro pt-intro--cards"><div><p className="k-mono k-mono--ember">SIGMAFY</p><h2>We build the whole system around your business.</h2></div><p>Statistics on its own, the full Platform for your company, or Individual for one person. Prices in rand, ex VAT.</p></div>
+          <SigmafyOfferLadder embedded />
         </section>
 
         <details className="pt-terms"><summary><span><strong>Commercial terms</strong><small className="k-mono">Payment, partnerships, certificates and scope</small></span><span aria-hidden>+</span></summary><div className="pt-term-grid"><div><h3>Payment</h3><p>Open courses are paid on booking. Corporate cohorts are invoiced per wave, and partnerships monthly.</p></div><div><h3>Partnerships</h3><p>Partnerships are {TERMS.partnershipMinMonths}-month agreements. Mobilisation is invoiced once, at the start.</p></div><div><h3>Certificates</h3><p>Certificates are issued once the course is paid and the work is signed off.</p></div><div><h3>Scope changes</h3><p>Additional work is quoted in advance at {RATES.dayRate} per day or {RATES.hourlyRate} per hour.</p></div></div></details>

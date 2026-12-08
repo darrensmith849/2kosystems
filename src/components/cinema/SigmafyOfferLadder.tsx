@@ -13,6 +13,9 @@ import s from "./SigmafyOfferLadder.module.css";
  * trainer-led deployment tiers. Prices move into lib/pricing.ts once signed off.
  * Corporates choose how often they pay: monthly, quarterly, twice a year or
  * yearly, with a little off for paying further ahead.
+ * One person on their own takes Individual (R1,999 a month, 12-month
+ * minimum), then can step down to Keep (R499 a month) after 12 paid months
+ * or once they finish Black Belt (agreed 8 December 2026).
  */
 
 const rand = (n: number) => `R${Math.round(n).toLocaleString("en-US")}`;
@@ -106,6 +109,43 @@ const TERMS: Term[] = [
   { id: "3y", label: "3-year", off: 0.1 },
 ];
 
+const INDIVIDUAL = 1_999;
+const KEEP = 499;
+
+/** One person buying alone: everything while they pay, then a lower plan to keep their tools. */
+function Individuals() {
+  return (
+    <section className="k-shell" aria-label="For one person">
+      <div className={s.solo}>
+        <div className={s.soloHead}>
+          <p className={s.cardEyebrow} style={{ ["--tone" as string]: "var(--warm-70)" } as CSSProperties}>Just you</p>
+          <h2>Learning on your own?</h2>
+          <p className={s.cardText}>One price for everything, as long as you keep paying. Once you&rsquo;ve finished, keep your tools for a quarter of the price.</p>
+        </div>
+        <div className={s.soloGrid}>
+          <article className={s.soloCard} data-tone="platform">
+            <p className={s.cardEyebrow}>Everything</p>
+            <h3>Sigmafy Individual</h3>
+            <div className={s.price}><span className="k-num">{rand(INDIVIDUAL)}</span><small>/ month</small></div>
+            <p className={s.soloTerm}>12-month minimum</p>
+            <Ticks tone="var(--sx-platform)" items={["Every course, White to Black Belt", "Sigmafy Statistics, all 17 apps", "Guided projects with an AI coach", "Practice and certification exams"]} />
+            <p className={s.soloSmall}>Green and Black Belt certificates are issued once your project is signed off.</p>
+            <TrackedLink href="/contact?interest=training" eventOffer="sigmafy individual" className="k-btn k-btn--solid">Get started</TrackedLink>
+          </article>
+          <article className={s.soloCard} data-tone="stats">
+            <p className={s.cardEyebrow}>After your first year</p>
+            <h3>Sigmafy Keep</h3>
+            <div className={s.price}><span className="k-num">{rand(KEEP)}</span><small>/ month</small></div>
+            <p className={s.soloTerm}>After 12 paid months, or once you finish Black Belt</p>
+            <Ticks tone="var(--sx-stats)" items={["Sigmafy Statistics, all 17 apps", "Project tools for your own projects", "Refreshers and every new course", "Month to month"]} />
+            <p className={s.soloSmall}>{Math.round((1 - KEEP / INDIVIDUAL) * 100)}% less than Individual.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** What each plan includes, side by side. */
 function Compare() {
   const rows: [string, boolean, boolean, boolean][] = [
@@ -137,7 +177,7 @@ function Compare() {
   );
 }
 
-export default function SigmafyOfferLadder() {
+export default function SigmafyOfferLadder({ embedded = false }: { embedded?: boolean }) {
   const [statsIdx, setStatsIdx] = useState(STATS.length - 1);
   const [platIdx, setPlatIdx] = useState(PLATFORM.length - 2);
   const [billIdx, setBillIdx] = useState(0);
@@ -153,14 +193,15 @@ export default function SigmafyOfferLadder() {
   const platBill = platRate !== null && pl.people !== null ? platRate * pl.people * bill.months : null;
 
   return (
-    <div className={s.page}>
+    <div className={s.page} data-embedded={embedded || undefined}>
       {/* ---------- Masthead ---------- */}
-      <section className={`k-shell ${s.mast}`}>
-        <p className="k-mono k-mono--ember">Pricing · Sigmafy</p>
-        <h1>We build the whole system around your business.</h1>
-        <p className={s.lede}>The exact statistics tools your people need. Training written around your processes and your examples. Projects that run the way your company works. All in one place.</p>
-        <span className={s.draft}>For review · prices are a first proposal</span>
-      </section>
+      {!embedded && (
+        <section className={`k-shell ${s.mast}`}>
+          <p className="k-mono k-mono--ember">Pricing · Sigmafy</p>
+          <h1>We build the whole system around your business.</h1>
+          <p className={s.lede}>The exact statistics tools your people need. Training written around your processes and your examples. Projects that run the way your company works. All in one place.</p>
+        </section>
+      )}
 
       {/* ---------- How often you pay, and for how long ---------- */}
       <section className={`k-shell ${s.billing}`} aria-label="How you pay">
@@ -260,6 +301,8 @@ export default function SigmafyOfferLadder() {
         </article>
       </section>
 
+      <Individuals />
+
       <Compare />
 
       {/* ---------- Guided Deployment ---------- */}
@@ -282,7 +325,7 @@ export default function SigmafyOfferLadder() {
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy guided deployment" className={`k-btn ${s.emberBtn}`}>Speak to sales</TrackedLink>
           </div>
         </div>
-        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call.</p>
+        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call. Individual and Keep are for one person paying for themselves, ex VAT, paid monthly.</p>
       </section>
     </div>
   );
