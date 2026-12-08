@@ -38,6 +38,8 @@ const perMonth = (perYear: number) => perYear / 12;
 
 type PlatStop = { label: string; short: string; people: number | null; perYear: number | null };
 const PLATFORM: PlatStop[] = [
+  { label: "5 people", short: "5", people: 5, perYear: 20_000 },
+  { label: "10 people", short: "10", people: 10, perYear: 18_500 },
   { label: "20 people", short: "20", people: 20, perYear: 17_000 },
   { label: "50 people", short: "50", people: 50, perYear: 16_000 },
   { label: "100 people", short: "100", people: 100, perYear: 14_400 },
@@ -49,7 +51,7 @@ const PLATFORM: PlatStop[] = [
 ];
 
 /** The smallest Platform a company can take. */
-const PLATFORM_MIN = 20;
+const PLATFORM_MIN = 5;
 
 /**
  * A year's Platform price for an exact number of people. The listed points
@@ -320,7 +322,7 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
           <p className={s.smooth}>Between these points the price rises smoothly, so adding people never lowers your total. From {PLATFORM_MIN} people.</p>
 
           <div className={s.platFoot}>
-            <span>1- or 3-year term, paid monthly, quarterly, twice a year or yearly. Your programme is built once, in 2–4 weeks: R150,000–R350,000.</span>
+            <span>1- or 3-year term, paid monthly, quarterly, twice a year or yearly. {pl.people !== null && pl.people < 20 ? "Teams under 20 start on our standard courses, with no build fee." : "Your programme is built once, in 2–4 weeks: R150,000–R350,000."}</span>
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy platform" className="k-btn k-btn--solid">Plan your platform</TrackedLink>
           </div>
         </article>
@@ -350,7 +352,7 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy guided deployment" className={`k-btn ${s.emberBtn}`}>Speak to sales</TrackedLink>
           </div>
         </div>
-        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone on it, priced for your exact number of people at a time (from 20), with the total rising smoothly between the points shown; trainer-led deployments are priced separately. Your final quote follows a scoping call. Learn and Member are for one person paying for themselves, ex VAT, paid monthly.</p>
+        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone on it, priced for your exact number of people at a time (from 5; teams under 20 use our standard courses with no build fee), with the total rising smoothly between the points shown; trainer-led deployments are priced separately. Your final quote follows a scoping call. Learn and Member are for one person paying for themselves, ex VAT, paid monthly.</p>
       </section>
     </div>
   );
