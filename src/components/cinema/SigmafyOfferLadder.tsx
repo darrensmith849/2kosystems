@@ -38,15 +38,35 @@ const perMonth = (perYear: number) => perYear / 12;
 
 type PlatStop = { label: string; short: string; people: number | null; perYear: number | null };
 const PLATFORM: PlatStop[] = [
-  { label: "Up to 20", short: "20", people: 20, perYear: 17_000 },
-  { label: "Up to 50", short: "50", people: 50, perYear: 16_000 },
-  { label: "Up to 100", short: "100", people: 100, perYear: 14_400 },
-  { label: "Up to 500", short: "500", people: 500, perYear: 11_000 },
-  { label: "Up to 1,000", short: "1,000", people: 1_000, perYear: 7_600 },
-  { label: "Up to 5,000", short: "5,000", people: 5_000, perYear: 1_800 },
-  { label: "Up to 10,000", short: "10,000", people: 10_000, perYear: 1_000 },
+  { label: "20 people", short: "20", people: 20, perYear: 17_000 },
+  { label: "50 people", short: "50", people: 50, perYear: 16_000 },
+  { label: "100 people", short: "100", people: 100, perYear: 14_400 },
+  { label: "500 people", short: "500", people: 500, perYear: 11_000 },
+  { label: "1,000 people", short: "1,000", people: 1_000, perYear: 7_600 },
+  { label: "5,000 people", short: "5,000", people: 5_000, perYear: 1_800 },
+  { label: "10,000 people", short: "10,000", people: 10_000, perYear: 1_000 },
   { label: "Over 10,000", short: "10,000+", people: null, perYear: null },
 ];
+
+/** The smallest Platform a company can take. */
+const PLATFORM_MIN = 20;
+
+/**
+ * A year's Platform price for an exact number of people. The listed points
+ * are fixed; between two points the total rises in a straight line, so adding
+ * people never lowers the total (no cliff at a band edge). Null above 10,000.
+ */
+function platformYearTotal(people: number): number | null {
+  const points = PLATFORM.filter((p): p is PlatStop & { people: number; perYear: number } => p.people !== null && p.perYear !== null)
+    .map((p) => ({ people: p.people, total: p.people * p.perYear }));
+  const n = Math.max(people, PLATFORM_MIN);
+  if (n > points[points.length - 1].people) return null;
+  const hi = points.findIndex((p) => n <= p.people);
+  if (hi === 0) return points[0].total;
+  const a = points[hi - 1];
+  const b = points[hi];
+  return a.total + ((n - a.people) / (b.people - a.people)) * (b.total - a.total);
+}
 
 function Glyph({ d, size = 20 }: { d: string; size?: number }) {
   return (
@@ -188,7 +208,8 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
   const saving = 1 - (1 - bill.off) * (1 - term.off);
   const platRate = pl.perYear === null ? null : pay(perMonth(pl.perYear));
   const discount = platRate === null ? 0.97 : 1 - platRate / INDIVIDUAL;
-  const platBill = platRate !== null && pl.people !== null ? platRate * pl.people * bill.months : null;
+  const platYear = pl.people === null ? null : platformYearTotal(pl.people);
+  const platBill = platYear === null ? null : pay(platYear / 12) * bill.months;
 
   return (
     <div className={s.page} data-embedded={embedded || undefined}>
@@ -269,7 +290,7 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
             <div className={s.platPrice} aria-live="polite">
               <div><span className="k-num">{platRate === null ? "Speak to sales" : rand(platRate)}</span>{platRate !== null && <small>/ person / month</small>}</div>
               {platBill !== null && <b className="k-num">{rand(platBill)} billed {bill.every}</b>}
-              <small>{pl.people === null ? "For over 10,000 people at a time" : `${pl.label.toLowerCase()} people at a time, every course`}</small>
+              <small>{pl.people === null ? "For over 10,000 people at a time" : `${pl.label} at a time, every course`}</small>
             </div>
           </div>
 
@@ -295,6 +316,8 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
               axis="Number of people at a time"
             />
           </div>
+
+          <p className={s.smooth}>Between these points the price rises smoothly, so adding people never lowers your total. From {PLATFORM_MIN} people.</p>
 
           <div className={s.platFoot}>
             <span>1- or 3-year term, paid monthly, quarterly, twice a year or yearly. Your programme is built once, in 2–4 weeks: R150,000–R350,000.</span>
@@ -327,7 +350,7 @@ export default function SigmafyOfferLadder({ embedded = false }: { embedded?: bo
             <TrackedLink href="/contact?interest=training" eventOffer="sigmafy guided deployment" className={`k-btn ${s.emberBtn}`}>Speak to sales</TrackedLink>
           </div>
         </div>
-        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone in your band; trainer-led deployments are priced separately. Your final quote follows a scoping call. Learn and Member are for one person paying for themselves, ex VAT, paid monthly.</p>
+        <p className={s.note}>Prices ex VAT, on a 1-year or 3-year term, paid monthly, quarterly, twice a year or yearly in advance; paying further ahead costs less, and a 3-year term takes 10% more off and locks the price with no yearly increase. We invoice against your purchase order. The Platform is self-paced with every course for everyone on it, priced for your exact number of people at a time (from 20), with the total rising smoothly between the points shown; trainer-led deployments are priced separately. Your final quote follows a scoping call. Learn and Member are for one person paying for themselves, ex VAT, paid monthly.</p>
       </section>
     </div>
   );
