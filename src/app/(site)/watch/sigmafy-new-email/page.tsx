@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Sending a new email from Sigmafy",
-  description: "2KO internal walk-through: sending a first email from the Sigmafy Email Agent, with automatic follow-ups.",
+  description: "Walk-through: sending a first email from the Sigmafy Email Agent, with automatic follow-ups.",
   robots: { index: false, follow: false, nocache: true },
 };
 
@@ -11,19 +11,22 @@ export const metadata: Metadata = {
  * A short staff walk-through, asked for by Darren on 9 Dec 2026 for Barry:
  * New email in the Email Agent and the follow-ups that come with it.
  * Recorded on a local copy with made-up names; narrated by Cal's voice.
+ *
+ * Public but unlisted (Darren, 9 Dec 2026: a link Barry can just click and
+ * watch, no sign-in): not in any menu or the sitemap, and noindex.
  */
 export default function SigmafyNewEmailVideoPage() {
   return (
     <main className={styles.page}>
-      <p className={styles.eyebrow}>Internal · Sigmafy how-to</p>
+      <p className={styles.eyebrow}>Sigmafy how-to</p>
       <h1 className={styles.title}>Sending a new email from Sigmafy</h1>
       <p className={styles.lede}>
         How to email someone who has never written to us, and let Sigmafy chase them if they go quiet. About a minute and a quarter.
       </p>
       <video
         className={styles.video}
-        src="/internal/videos/sigmafy-new-email.mp4"
-        poster="/internal/videos/sigmafy-new-email.jpg"
+        src="/watch/sigmafy-new-email.mp4"
+        poster="/watch/sigmafy-new-email.jpg"
         controls
         playsInline
         preload="metadata"
