@@ -11,6 +11,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
  */
 const VIDEOS: Record<string, string> = {
   "sigmafy-for-donaldson.mp4": "video/mp4",
+  "sigmafy-for-continental.mp4": "video/mp4",
 };
 
 type Assets = { fetch: (input: Request | string | URL) => Promise<Response> };
