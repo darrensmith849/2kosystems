@@ -10,11 +10,11 @@ import "./kos.css";
 export const metadata: Metadata = {
   metadataBase: new URL(KOS_URL),
   title: {
-    absolute: "2KO Systems — tools you sell under your own name",
+    absolute: "2KO Systems — websites, business systems and tools",
     template: "%s | 2KO Systems",
   },
   description:
-    "Sell an AI receptionist, online bookings and business email to your clients, under your own brand and at your own price. We do the work.",
+    "Websites, business systems and small-business tools from the 2KO Group. Fixed prices, published up front, and a working preview before you commit.",
   keywords: [],
   authors: [{ name: "2KO Systems" }],
   creator: "2KO Systems",

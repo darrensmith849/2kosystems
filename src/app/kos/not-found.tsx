@@ -15,8 +15,8 @@ export default function KosNotFound() {
           <Link href="/" className="k-btn k-btn--solid">
             Go to the home page
           </Link>
-          <Link href="/apply" className="k-btn k-btn--ghost">
-            Become a partner
+          <Link href="/contact" className="k-btn k-btn--ghost">
+            Get a quote
           </Link>
         </div>
       </main>
