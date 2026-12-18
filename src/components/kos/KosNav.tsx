@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { PRODUCTS } from "@/lib/kos/catalogue";
-
 const LINKS = [
-  ...PRODUCTS.map((p) => ({ href: `/${p.key}`, label: p.name })),
-  { href: "/earn", label: "How you earn" },
-  { href: "/try", label: "Try it" },
-  { href: "/faq", label: "Questions" },
+  { href: "/website-design", label: "Websites" },
+  { href: "/business-systems", label: "Systems" },
+  { href: "/#tools", label: "Tools" },
+  { href: "/partners", label: "Partners" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function KosBrand() {
@@ -39,8 +38,8 @@ export default function KosNav() {
             ))}
           </nav>
           <div className="ks-top-cta">
-            <Link href="/apply" className="k-btn k-btn--solid">
-              Become a partner
+            <Link href="/contact" className="k-btn k-btn--solid">
+              Get a quote
             </Link>
           </div>
           <button type="button" className="ks-menu-btn" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -53,8 +52,8 @@ export default function KosNav() {
               {link.label}
             </Link>
           ))}
-          <Link href="/apply" className="k-btn k-btn--solid">
-            Become a partner
+          <Link href="/contact" className="k-btn k-btn--solid">
+            Get a quote
           </Link>
         </nav>
       </div>
